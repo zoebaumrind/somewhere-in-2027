@@ -51,7 +51,7 @@ function endDialog(){clearInterval(typing);typing=null;dlg.hidden=true;world.cla
 
 function openObject(o){
   if(!o)return;
-  if(o.exit){go(o.exit);return}
+  if(o.exit&&!o.talk){go(o.exit);return}
   if(!visited.includes(o.id)){visited.push(o.id);store('somewhere2027-visited',visited);markHotspots()}
   document.querySelectorAll('.hotspot').forEach(n=>n.classList.toggle('selected',n.dataset.id===o.id));
   const lines=typeof o.talk==='function'?o.talk():o.talk,choices=typeof o.choices==='function'?o.choices():o.choices;
@@ -117,33 +117,35 @@ function placeDoors(){
   const box=$('#doorSigns');box.replaceChildren();
   if(room!=='hub'||world.classList.contains('intro')||world.classList.contains('ending'))return;
   OBJECTS.filter(o=>o.exit).forEach(o=>{const x=cam.tx+o.x/100*cam.sw,y=cam.ty+(o.y-o.h/2+4)/100*cam.sh;if(x<20||x>scene.clientWidth-20)return;
-    const b=el('button','','door-sign');b.type='button';b.append(el('span',ROOMS[o.exit].name),el('small',ROOMS[o.exit].sub));b.style.left=Math.min(Math.max(x,70),scene.clientWidth-70)+'px';b.style.top=Math.max(y,70)+'px';b.onclick=()=>go(o.exit);box.append(b)});
+    const b=el('button','','door-sign');b.type='button';b.append(el('span',ROOMS[o.exit].name),el('small',ROOMS[o.exit].sub));b.style.top=Math.max(y,70)+'px';b.onclick=()=>go(o.exit);box.append(b);const half=b.offsetWidth/2+10;b.style.left=Math.min(Math.max(x,half),scene.clientWidth-half)+'px'});
 }
 
+let capT;
+function roomCaption(text,tip){const c=$('#roomCaption');c.replaceChildren(el('p',text));if(tip){c.append(el('small',tip));visited.push('tip-drag');store('somewhere2027-visited',visited)}c.classList.add('on');clearTimeout(capT);capT=setTimeout(()=>c.classList.remove('on'),tip?6500:5200)}
 function go(r){
-  endDialog();tag.classList.remove('on');closePanel();room=r;pan={x:0,y:0};world.dataset.room=r;setRoomSound(r);
+  endDialog();$('#roomCaption').classList.remove('on');tag.classList.remove('on');closePanel();room=r;pan={x:0,y:0};world.dataset.room=r;setRoomSound(r);
   const img=ROOMS[r].img||HOME;
   if(img!==curImg){scene.classList.add('cut');setTimeout(()=>{const art=$('#art');art.src=img;curImg=img;world.classList.toggle('alt-art',img!==HOME);art.alt=ROOMS[r].name;const done=()=>{layout(false);scene.classList.remove('cut')};art.decode?art.decode().then(done,done):done()},380)}
   const R=ROOMS[r];$('#roomName').innerHTML='';$('#roomName').append(el('b',R.name),el('span',R.sub));
   if(img===curImg)layout(true);drawExits();markHotspots();
-  if(r!=='hub'&&!visited.includes('room-'+r)){visited.push('room-'+r);store('somewhere2027-visited',visited);setTimeout(()=>{if(room===r&&dlg.hidden)say(R.name,[INTRO[r]],[BYE])},800)}
+  if(r!=='hub'&&!visited.includes('room-'+r)){visited.push('room-'+r);store('somewhere2027-visited',visited);setTimeout(()=>{if(room===r)roomCaption(INTRO[r],matchMedia('(max-width:650px)').matches&&!visited.includes('tip-drag')?'Drag to look around.':'')},700)}
 }
 function drawExits(){
   const nav=$('#exits');nav.replaceChildren();
   if(room==='hub')return;
-  const R=ROOMS[room];
-  const mk=(target,cls,arrow)=>{const b=el('button','','exit '+cls);b.type='button';b.append(el('span',arrow,'arr'),el('span',ROOMS[target].name,'ex-lbl'));b.setAttribute('aria-label','Go to '+ROOMS[target].name);b.onclick=()=>go(target);nav.append(b)};
-  if(R.left)mk(R.left,'left','‹');
-  if(R.right)mk(R.right,'right','›');
-  mk('hub','down','⌄');
+  const R=ROOMS[room],i=ORDER.indexOf(room);
+  const mk=(target,cls,arrow,name)=>{const b=el('button','','exit '+cls);b.type='button';b.append(el('span',arrow,'arr'),el('span',name,'ex-lbl'));b.setAttribute('aria-label','Go to '+ROOMS[target].name);b.title=ROOMS[target].name;b.onclick=()=>go(target);nav.append(b)};
+  if(R.left)mk(R.left,'left','‹',ROOMS[R.left].name);else nav.append(el('span','','exit-gap'));
+  mk('hub','home','⌂',(i+1)+' of '+ORDER.length);
+  if(R.right)mk(R.right,'right','›',ROOMS[R.right].name);else nav.append(el('span','','exit-gap'));
 }
 
 /* ---------- Hotspots ---------- */
 const hs=$('#hotspots'),tag=$('#hoverTag');
 OBJECTS.forEach((o,i)=>{
-  const b=el('button','','hotspot'+(o.exit?' door':''));b.type='button';b.dataset.id=o.id;b.dataset.room=o.room;
+  const door=o.exit&&!o.talk;const b=el('button','','hotspot'+(door?' door':''));b.type='button';b.dataset.id=o.id;b.dataset.room=o.room;
   b.style.cssText=`--x:${o.x}%;--y:${o.y}%;--w:${o.w}%;--h:${o.h}%;--delay:${-i*.37}s`;
-  const label=o.exit?ROOMS[o.exit].name:o.name;b.dataset.label=o.exit?'Go to '+label:label;b.setAttribute('aria-label',b.dataset.label);
+  b.dataset.label=door?'Go to '+ROOMS[o.exit].name:o.name;b.setAttribute('aria-label',b.dataset.label);
   b.append(el('span','','glint'));
   b.onclick=e=>{if(dragged)return;openObject(o)};
   b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){tag.textContent=b.dataset.label;tag.classList.add('on')}});

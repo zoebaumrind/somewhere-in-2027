@@ -398,3 +398,35 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .stub.punched .stub-hole{background:#29252c;border:1.5px solid #29252c;box-shadow:inset 0 2px 3px #000}
 @media(max-width:650px){.stub-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stub-list .stub{padding:8px 13px}}
 @media(prefers-reduced-motion:reduce){.stub-list .stub{transition:none}}
+
+/* Room navigation lives in one bar at the bottom, off the artwork */
+.exits{inset:auto;left:50%;bottom:14px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;z-index:7}
+.exits .exit,.exits .exit.left,.exits .exit.right,.exits .exit.home{position:static;transform:none;padding:8px 14px;min-height:44px}
+.exits .exit.left:hover{transform:translateX(-2px)}.exits .exit.right:hover{transform:translateX(2px)}.exits .exit.home:hover{transform:translateY(-2px)}
+.exits .exit.right{flex-direction:row-reverse}
+.exits .exit.home{background:#2a1d2f8c;font-size:13px;color:#f4d9cf}
+.exits .exit.home .arr{font-size:18px}
+.exit-gap{width:44px}
+.world.panel-open .exits{opacity:0;pointer-events:none}
+.world.talking .exits{opacity:.45}
+.world.talking .exits:hover,.world.talking .exits:focus-within{opacity:1}
+.dialog{bottom:78px}
+/* arrival caption: says what the room is about without covering it */
+.room-caption{position:absolute;z-index:6;top:78px;left:50%;translate:-50% -6px;width:max-content;max-width:min(560px,calc(100vw - 32px));pointer-events:none;opacity:0;transition:opacity .5s,translate .5s;text-align:center;background:#2d1f30d9;backdrop-filter:blur(8px);border:1px solid #fff3e233;border-radius:14px;padding:10px 18px;color:#fff6eb;box-shadow:0 8px 30px #1d102255}
+.room-caption.on{opacity:1;translate:-50% 0}
+.room-caption p{margin:0;font:400 16px/1.4 Jost,"Trebuchet MS",sans-serif}
+.room-caption small{display:block;margin-top:4px;font-size:12px;letter-spacing:.08em;color:#ffd9c4}
+@media(max-width:1100px){.exits .exit .ex-lbl{max-width:13ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+@media(max-width:860px){.exits .exit.left .ex-lbl,.exits .exit.right .ex-lbl{display:none}}
+@media(max-width:650px){
+  .exits{bottom:10px;gap:4px}
+  .exits .exit,.exits .exit.left,.exits .exit.right,.exits .exit.home{padding:8px 12px!important;min-width:44px;justify-content:center}
+  .exits .exit.home{display:none!important}
+  .exit-gap{width:44px}
+  .world:not([data-room="hub"]) .satchel .lbl{font-size:0}.world:not([data-room="hub"]) .satchel .lbl b{font-size:14px;margin-left:4px}
+  .world:not([data-room="hub"]) .satchel{padding:0 12px}
+  .dialog{bottom:66px}
+  .room-caption{top:64px}
+}
+@media(max-height:520px){.room-caption{top:58px}}
+@media(prefers-reduced-motion:reduce){.room-caption{transition:opacity .2s}}

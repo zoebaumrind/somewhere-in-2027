@@ -42,25 +42,25 @@ const OBJECTS=[
  // Living room (hub): doorways into each room, plus the garden, the couch and the telescope
  {id:'go-movement',room:'hub',exit:'movement',x:10,y:36,w:18,h:34},
  {id:'go-cinema',room:'hub',exit:'cinema',x:27,y:30,w:14,h:36},
- {id:'go-studio',room:'hub',exit:'studio',x:50,y:28,w:20,h:30},
+ {id:'go-studio',room:'hub',exit:'studio',name:'The view',x:50,y:30,w:20,h:26,talk:['That is the city I want to help build.','The Studio is where I get to work on it.'],choices:[{label:'Go to the Studio',fn:()=>go('studio')},BYE]},
  {id:'go-terrace',room:'hub',exit:'terrace',x:79,y:34,w:12,h:44},
  {id:'go-sanctuary',room:'hub',exit:'sanctuary',x:95,y:38,w:9,h:30},
  {id:'go-workshop',room:'hub',exit:'workshop',x:84,y:80,w:26,h:30},
  {id:'telescope',room:'hub',name:'The telescope',x:66,y:40,w:7,h:17,talk:()=>found.length>=6?['Everything I collected is in the satchel.','The lens is clear for the first time.']:[TELESCOPE[Math.floor(Math.random()*TELESCOPE.length)],`(The lens is a little foggy. ${6-found.length} keepsake${6-found.length===1?'':'s'} still out there.)`],choices:()=>found.length>=6?[{label:'Look through it',fn:()=>ending()},BYE]:[{label:'Look again',fn:()=>openObject(byId('telescope'))},BYE]},
  {id:'garden',room:'hub',name:'The monstera',x:12,y:75,w:14,h:24,talk:()=>{const n=found.length+memories.length;return[n?`It's grown ${n} new ${n===1?'leaf':'leaves'}. One for every keepsake and memory I've collected.`:'It grows a little every time I collect a keepsake or write down something that actually happened.']},choices:[{label:'Write something down',fn:()=>{endDialog();openJournal(true)}},BYE]},
- {id:'couch',room:'hub',name:'The couch',x:36,y:60,w:22,h:22,talk:['The most important piece of furniture I will ever own.','Rule of this apartment: nobody has to be productive on the couch.'],choices:[BYE]},
+ {id:'couch',room:'hub',name:'The couch',x:34,y:61,w:19,h:20,talk:['The most important piece of furniture I will ever own.','Rule of this apartment: nobody has to be productive on the couch.'],choices:[BYE]},
  {id:'table',room:'hub',name:'The coffee table',x:53,y:61,w:12,h:12,talk:['A bowl of peaches, a candle, and a stack of books I am definitely going to finish.'],choices:[BYE]},
- {id:'sky',room:'hub',name:'The sky',x:56,y:14,w:22,h:10,talk:['I could watch it change all day.'],choices:[{label:'Watch the light change',fn:()=>{cycleTime();say('The sky',['Look at that.'],[{label:'Again',fn:()=>{cycleTime()}},BYE])}},BYE]},
+ {id:'sky',room:'hub',name:'The sky',x:56,y:11,w:22,h:8,talk:['I could watch it change all day.'],choices:[{label:'Watch the light change',fn:()=>{cycleTime();say('The sky',['Look at that.'],[{label:'Again',fn:()=>{cycleTime()}},BYE])}},BYE]},
 
  // The Studio — purpose
  {id:'laptop',room:'studio',name:'The laptop',x:28,y:65,w:22,h:32,talk:['An edit timeline open on the screen.','Whatever this project is, it is bigger than me. That is the point.'],choices:[
    {label:'Imagine the first day',fn:()=>{say('The laptop',['Badge clipped on. Too early. Way too excited about the coffee machine.','Somewhere in the inbox: my first real project.'],[BYE]);collect('badge')}},
    {label:'What kind of work?',fn:()=>say('The laptop',['Figuring out why people care about things: audiences, fandoms, culture.','Where creative ideas, research and actually making things happen all meet.'],[BYE])},BYE]},
  {id:'screening',room:'studio',name:'The screening room',x:88,y:36,w:24,h:28,talk:['A screening room down the hall, where the whole team sees the thing we made together.'],choices:[{label:'Take a seat',fn:()=>say('The screening room',['I want to feel like I am contributing to something bigger than myself.','And to learn from people who are really good at this.'],[BYE])},BYE]},
- {id:'storyboards',room:'studio',name:'The storyboards',x:76,y:83,w:40,h:22,talk:['A project notebook full of ideas that are not finished yet. Good.'],choices:[BYE]},
+ {id:'storyboards',room:'studio',name:'The storyboards',x:72,y:85,w:30,h:20,talk:['A project notebook full of ideas that are not finished yet. Good.'],choices:[BYE]},
  {id:'camera',room:'studio',name:'The camera',x:95,y:71,w:9,h:11,talk:['For the behind-the-scenes. I always want to see how things are made.'],choices:[BYE]},
  {id:'city',room:'studio',name:'The city',x:40,y:24,w:40,h:34,talk:['A building full of people way more experienced than me.','In a good way. I want to be the one asking too many questions.'],choices:[BYE]},
- {id:'mug',room:'studio',name:'The coffee',x:50,y:72,w:7,h:9,talk:['Second cup. It is that kind of good day.'],choices:[BYE]},
+ {id:'mug',room:'studio',name:'The coffee',x:50,y:70,w:7,h:9,talk:['Second cup. It is that kind of good day.'],choices:[BYE]},
 
  // The Terrace — connection & adventure
  {id:'dinner',room:'terrace',name:'The dinner table',x:52,y:77,w:50,h:30,talk:['A table full of food I have never tried before. Nobody leaves on time.'],choices:[{label:'Look under the plates',fn:()=>{ticket();collect('ticket')}},{label:'Who should I invite?',fn:()=>ticket()},BYE]},
@@ -88,8 +88,8 @@ const OBJECTS=[
  {id:'books',room:'cinema',name:'The bookshelf',x:9,y:28,w:18,h:30,talk:['Panem on one shelf, Shutter Island on the next. Every rabbit hole I am down, in book form.'],choices:[{label:'Pull a book off the shelf',fn:()=>experience('The bookshelf',bookExperience)},BYE]},
  {id:'record',room:'cinema',name:'The record player',x:10,y:52,w:15,h:9,talk:()=>[!soundOn?'Soft piano. The right soundtrack for doing nothing in particular.':'It is already playing. Still a good song.'],choices:()=>[{label:!soundOn?'Drop the needle':'Lift the needle',fn:async()=>{await toggleSound();endDialog()}},BYE]},
  {id:'vinyl',room:'cinema',name:'The record collection',x:8,y:70,w:13,h:19,talk:['Pierce the Veil next to Lana Del Rey next to Eminem. No notes.'],choices:[BYE]},
- {id:'posters',room:'cinema',name:'The framed prints',x:32,y:26,w:6,h:24,talk:['There is a spot on this wall saved for a Banksy.','A print. Let us be realistic.'],choices:[{label:'Why Banksy?',fn:()=>say('The framed prints',['Art that shows up overnight, says something, and gets everyone talking.','Nobody even knows who made it. The work does all the talking.'],[BYE])},BYE]},
- {id:'projector',room:'cinema',name:'The projector',x:38,y:43,w:11,h:25,talk:['It is loaded. Something short and sweet.'],choices:[{label:'Switch it on',fn:()=>experience('The projector',cinemaExperience)},BYE]},
+ {id:'posters',room:'cinema',name:'The framed prints',x:32,y:24,w:6,h:20,talk:['There is a spot on this wall saved for a Banksy.','A print. Let us be realistic.'],choices:[{label:'Why Banksy?',fn:()=>say('The framed prints',['Art that shows up overnight, says something, and gets everyone talking.','Nobody even knows who made it. The work does all the talking.'],[BYE])},BYE]},
+ {id:'projector',room:'cinema',name:'The projector',x:39,y:44,w:9,h:22,talk:['It is loaded. Something short and sweet.'],choices:[{label:'Switch it on',fn:()=>experience('The projector',cinemaExperience)},BYE]},
  {id:'lamp-c',room:'cinema',name:'The little lamp',x:31,y:51,w:6,h:10,talk:['Just enough light to read the margins.'],choices:[BYE]},
  {id:'hungergames',room:'cinema',name:'The Hunger Games',x:41,y:79,w:17,h:16,talk:['My current rabbit hole. Open to the part where all of Panem is watching.'],choices:[
    {label:'Why can I not stop reading?',fn:()=>say('The Hunger Games',['It is a story about an audience. Sponsors, ratings, costumes, a love story played for the cameras.','Which is basically marketing. Which is basically my major.'],[{label:'Follow the rabbit hole',fn:()=>say('The rabbit hole',['The Hunger Games, then reality TV, then spectacle and celebrity, then modern fandom.','Cinna understood branding better than anyone in the Capitol.'],[BYE])},BYE])},BYE]},
@@ -101,10 +101,10 @@ const OBJECTS=[
  {id:'shelf',room:'workshop',name:'The shelf of jars',x:16,y:13,w:30,h:22,talk:['Jars of little things I have collected over the years. Ticket stubs, notes, tiny souvenirs.'],choices:[{label:'Start the memories box',fn:()=>say('The shelf of jars',['A box, or a journal, that goes back over all the fun memories.','With the little things glued right in.'],[{label:'Open the memories journal',fn:()=>experience('My memories journal',scrapbookExperience)},BYE])},BYE]},
  {id:'corkboard',room:'workshop',name:'The corkboard',x:12,y:46,w:24,h:33,talk:['Drawings, pressed leaves, and ideas I have not started yet.'],choices:[{label:'Draw something',fn:()=>experience('My memories journal',scrapbookExperience)},BYE]},
  {id:'brushes',room:'workshop',name:'The brush jars',x:43,y:52,w:11,h:17,talk:['I like to draw. No one has to see it.'],choices:[{label:'Draw something',fn:()=>experience('My memories journal',scrapbookExperience)},BYE]},
- {id:'lego',room:'workshop',name:'The LEGO pile',x:34,y:63,w:18,h:12,talk:['LEGO and puzzles. Give me a thousand pieces and an afternoon.'],choices:[{label:'Build something',fn:()=>{say('The LEGO pile',['A tiny tower, slightly crooked. Perfect.','One brick goes in my pocket.'],[BYE]);collect('brick')}},BYE]},
- {id:'sketchbook',room:'workshop',name:'The memories journal',x:47,y:67,w:22,h:12,talk:['My memories journal: photos, notes and little things I have collected.'],choices:[{label:'Open it',fn:()=>experience('My memories journal',scrapbookExperience)},BYE]},
+ {id:'lego',room:'workshop',name:'The LEGO pile',x:33,y:63,w:14,h:11,talk:['LEGO and puzzles. Give me a thousand pieces and an afternoon.'],choices:[{label:'Build something',fn:()=>{say('The LEGO pile',['A tiny tower, slightly crooked. Perfect.','One brick goes in my pocket.'],[BYE]);collect('brick')}},BYE]},
+ {id:'sketchbook',room:'workshop',name:'The memories journal',x:49,y:67,w:17,h:11,talk:['My memories journal: photos, notes and little things I have collected.'],choices:[{label:'Open it',fn:()=>experience('My memories journal',scrapbookExperience)},BYE]},
  {id:'paints',room:'workshop',name:'The watercolors',x:62,y:69,w:12,h:10,talk:['Six colors. Zero pressure to be good at this.'],choices:[{label:'Paint something',fn:()=>experience('My memories journal',scrapbookExperience)},BYE]},
- {id:'clippings',room:'workshop',name:'The scissors and fabric scraps',x:77,y:78,w:30,h:18,talk:['I want to learn to sew. Or at least hem my own clothes.'],choices:[{label:'Try a hem',fn:()=>say('The scissors',['Crooked first try. Fine. That is what the second try is for.'],[BYE])},BYE]},
+ {id:'clippings',room:'workshop',name:'The scissors and fabric scraps',x:80,y:80,w:25,h:16,talk:['I want to learn to sew. Or at least hem my own clothes.'],choices:[{label:'Try a hem',fn:()=>say('The scissors',['Crooked first try. Fine. That is what the second try is for.'],[BYE])},BYE]},
  {id:'window-w',room:'workshop',name:'The window',x:64,y:28,w:36,h:44,talk:['Green towers and wind turbines. Good puzzle-thinking view.'],choices:[BYE]},
  {id:'desklamp',room:'workshop',name:'The desk lamp',x:86,y:50,w:12,h:30,talk:['The light that stays on when I lose track of time making something.'],choices:[BYE]}
 ];
