@@ -15,7 +15,7 @@
 const ROOMS={
   hub:{name:'The living room',sub:'Look around',c:[50,50],z:1,zp:1},
   movement:{name:'The Movement Studio',sub:'Vitality',img:'assets/rooms/movement.jpg',c:[45,60],z:1,zp:1,left:null,right:'cinema'},
-  cinema:{name:'The Curiosity Cinema',sub:'Discovery',c:[28,33],z:2.5,zp:1.3,left:'movement',right:'studio'},
+  cinema:{name:'The Curiosity Cinema',sub:'Discovery',img:'assets/rooms/cinema.jpg',c:[35,55],z:1,zp:1,left:'movement',right:'studio'},
   studio:{name:'The Studio',sub:'Purpose',img:'assets/rooms/studio.jpg',c:[35,60],z:1,zp:1,left:'cinema',right:'terrace'},
   terrace:{name:'The Terrace',sub:'Connection & adventure',img:'assets/rooms/terrace.jpg',c:[50,60],z:1,zp:1,left:'studio',right:'sanctuary'},
   sanctuary:{name:'The Sanctuary',sub:'Peace & self-trust',img:'assets/rooms/sanctuary.jpg',c:[45,60],z:1,zp:1,left:'terrace',right:'workshop'},
@@ -85,11 +85,16 @@ const OBJECTS=[
  {id:'bookstack',room:'sanctuary',name:'The books on the bed',x:37,y:75,w:16,h:14,talk:['Three books. I will finish at least one. Probably.'],choices:[BYE]},
 
  // The Curiosity Cinema — discovery
- {id:'books',room:'cinema',name:'The bookshelf',x:27,y:22,w:12,h:10,talk:['Every rabbit hole I am currently down, in book form.'],choices:[{label:'Pull a book off the shelf',fn:()=>experience('The bookshelf',bookExperience)},BYE]},
- {id:'record',room:'cinema',name:'The record player',x:26,y:36,w:8,h:6,talk:()=>[!soundOn?'Soft piano. The right soundtrack for doing nothing in particular.':'It is already playing. Still a good song.'],choices:()=>[{label:!soundOn?'Drop the needle':'Lift the needle',fn:async()=>{await toggleSound();endDialog()}},BYE]},
- {id:'vinyl',room:'cinema',name:'The record collection',x:25,y:45,w:8,h:7,talk:['Every one of these has a scene I can picture when I hear it.'],choices:[{label:'Pull one out',fn:()=>{say('The records',['Tucked between two sleeves: a little film reel.','Things to notice next time I watch something: the sound, what the camera is saying, the colors that keep repeating, the smallest choices an actor makes.'],[BYE]);collect('reel')}},BYE]},
- {id:'poster',room:'cinema',name:'The little poster',x:31.5,y:46,w:5,h:7,talk:['It is a projector, if you know where to press.'],choices:[{label:'Switch on the projector',fn:()=>experience('The projector',cinemaExperience)},BYE]},
- {id:'crystal',room:'cinema',name:'The salt lamp',x:31,y:35,w:4,h:7,talk:['Glows like it knows something.'],choices:[BYE]},
+ {id:'books',room:'cinema',name:'The bookshelf',x:9,y:20,w:18,h:38,talk:['Every rabbit hole I am currently down, in book form.'],choices:[{label:'Pull a book off the shelf',fn:()=>experience('The bookshelf',bookExperience)},BYE]},
+ {id:'record',room:'cinema',name:'The record player',x:10,y:52,w:15,h:9,talk:()=>[!soundOn?'Soft piano. The right soundtrack for doing nothing in particular.':'It is already playing. Still a good song.'],choices:()=>[{label:!soundOn?'Drop the needle':'Lift the needle',fn:async()=>{await toggleSound();endDialog()}},BYE]},
+ {id:'vinyl',room:'cinema',name:'The record collection',x:8,y:70,w:13,h:19,talk:['Every one of these has a scene I can picture when I hear it.'],choices:[BYE]},
+ {id:'posters',room:'cinema',name:'The framed posters',x:32,y:26,w:6,h:24,talk:['Old film posters. Somebody designed every one of these to make a stranger care.'],choices:[BYE]},
+ {id:'projector',room:'cinema',name:'The projector',x:38,y:43,w:11,h:25,talk:['It is loaded. Something short and sweet.'],choices:[{label:'Switch it on',fn:()=>experience('The projector',cinemaExperience)},BYE]},
+ {id:'lamp-c',room:'cinema',name:'The little lamp',x:31,y:51,w:6,h:10,talk:['Just enough light to read the margins.'],choices:[BYE]},
+ {id:'screenplay',room:'cinema',name:'The annotated screenplay',x:41,y:79,w:17,h:16,talk:['Margins full of notes. What the camera is saying that the dialogue is not.'],choices:[{label:'Read my notes',fn:()=>say('The screenplay',['The music under the scene. The colors that keep coming back. The smallest choice an actor makes.','And one question underlined twice: how does Scorsese build that much dread?'],[BYE])},BYE]},
+ {id:'reels',room:'cinema',name:'The film reels',x:60,y:85,w:15,h:20,talk:['Film canisters, and a strip of film unspooling across the rug.'],choices:[{label:'Pick one up',fn:()=>{say('The film reels',['This one fits in my pocket.','For every rabbit hole that started with one movie.'],[BYE]);collect('reel')}},BYE]},
+ {id:'window-c',room:'cinema',name:'The window',x:66,y:34,w:30,h:56,talk:['Glass towers covered in flowers. It looks like the opening shot of something.'],choices:[BYE]},
+ {id:'screen',room:'cinema',name:'The screen',x:94,y:36,w:12,h:55,talk:['The projector is pointed right at it.'],choices:[{label:'Start the film',fn:()=>experience('The projector',cinemaExperience)},BYE]},
 
  // The Workshop — play & creation
  {id:'shelf',room:'workshop',name:'The shelf',x:16,y:13,w:30,h:22,talk:['Little jars, old pots and the books I reach for when I want to start something.'],choices:[BYE]},
