@@ -430,3 +430,34 @@ button:disabled{opacity:.5;cursor:not-allowed}
 }
 @media(max-height:520px){.room-caption{top:58px}}
 @media(prefers-reduced-motion:reduce){.room-caption{transition:opacity .2s}}
+
+/* Terrace: postcards */
+.postcard-rack{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.postcard{position:relative;border:0;padding:0;background:none;font:inherit;color:inherit;cursor:pointer;aspect-ratio:3/2;perspective:900px;rotate:var(--tilt,0deg);transition:rotate .2s}
+.postcard:hover,.postcard:focus-visible{rotate:0deg}
+.postcard:focus-visible{outline:3px solid #ffe7a6;outline-offset:3px;border-radius:6px}
+.pc-front,.pc-back{position:absolute;inset:0;border-radius:6px;backface-visibility:hidden;transition:transform .5s ease;display:flex;flex-direction:column;justify-content:flex-end;padding:12px 14px;text-align:left;overflow:hidden;box-shadow:0 8px 20px #0f0a1280}
+.pc-front{background:linear-gradient(150deg,#e9a68c,#b46f87 60%,#6e4a6e);color:#fff6eb}
+.postcard.wish .pc-front{background:linear-gradient(150deg,#9fc3c0,#6f8fae 60%,#4b4f7a)}
+.pc-front img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.pc-front img+.pc-kicker,.pc-front img~*{position:relative;z-index:1;text-shadow:0 1px 6px #000a}
+.pc-kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.85}
+.pc-place{font-family:Caveat,cursive;font-size:32px;line-height:1;font-weight:700}
+.pc-fav{position:absolute;top:10px;right:10px;font-size:11px;letter-spacing:.08em;background:#fff3e2;color:#8c566b;border-radius:99px;padding:3px 8px}
+.pc-back{background:#fff3e2;color:#473940;transform:rotateY(180deg);justify-content:center;background-image:linear-gradient(90deg,transparent calc(62% - 1px),#d9bfb2 calc(62% - 1px),#d9bfb2 62%,transparent 62%)}
+.pc-note{width:58%;font-family:Caveat,cursive;font-size:19px;line-height:1.15}
+.pc-stamp{position:absolute;top:10px;right:10px;width:30px;height:36px;border:2px dashed #c9a79c;border-radius:3px;background:#f6dcc0}
+.postcard.flipped .pc-front{transform:rotateY(180deg)}
+.postcard.flipped .pc-back{transform:rotateY(360deg)}
+/* Terrace: concert stubs */
+.stub-list.concerts .stub{cursor:default}
+.stub-list.concerts .stub:hover{transform:none;background:#fff3e2}
+.stub-date{font-size:12px;font-weight:700;color:#8c566b;white-space:nowrap;border-left:1.5px dashed #c9a79c;padding-left:12px;align-self:stretch;display:flex;align-items:center}
+.stub.dream{background:linear-gradient(160deg,#fff3e2,#f6dcc0)}
+.stub-list.concerts .stub.dream:hover{background:linear-gradient(160deg,#fff3e2,#f6dcc0)}
+.object-panel.experience .stub-heading{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:#f3c98a;margin:18px 0 8px;font-weight:600}
+@media(max-width:650px){.postcard-rack{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.pc-place{font-size:26px}.pc-note{font-size:16px;width:60%}.stub-date{font-size:11px;padding-left:8px}}
+@media(prefers-reduced-motion:reduce){.pc-front,.pc-back,.postcard{transition:none}}
+.pc-back{background-image:none;justify-content:center;padding:14px 46px 14px 16px}
+.pc-note{width:auto;font-size:18px;line-height:1.12}
+@media(max-width:650px){.pc-back{padding:10px 40px 10px 12px}.pc-note{font-size:15.5px;width:auto}.pc-stamp{width:24px;height:30px;top:8px;right:8px}}

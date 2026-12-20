@@ -31,7 +31,7 @@ const KEEPSAKES={
   badge:{name:'A first-day badge',sym:'✦',room:'studio',note:'For the first morning on a team doing something bigger than me.'},
   reel:{name:'A reel of Shutter Island',sym:'◉',room:'cinema',note:'I know the twist. I would still watch it again.'},
   shoes:{name:'Running shoes',sym:'➶',room:'movement',note:'For the run I almost talked myself out of.'},
-  ticket:{name:'A concert ticket',sym:'✧',room:'terrace',note:'For the night I said yes without overthinking it.'},
+  ticket:{name:'A concert ticket',sym:'✧',room:'terrace',note:'For Eminem or Lana Del Rey. Whoever comes first.'},
   brick:{name:'A LEGO brick',sym:'▦',room:'workshop',note:'For making something with no reason at all.'},
   plush:{name:'A weighted stuffed animal',sym:'♡',room:'sanctuary',note:'For low lights, a good show and being maximum cuddly.'}
 };
@@ -63,10 +63,10 @@ const OBJECTS=[
  {id:'mug',room:'studio',name:'The coffee',x:50,y:70,w:7,h:9,talk:['Second cup. It is that kind of good day.'],choices:[BYE]},
 
  // The Terrace — connection & adventure
- {id:'dinner',room:'terrace',name:'The dinner table',x:52,y:77,w:50,h:30,talk:['A table full of food I have never tried before. Nobody leaves on time.'],choices:[{label:'Look under the plates',fn:()=>{ticket();collect('ticket')}},{label:'Who should I invite?',fn:()=>ticket()},BYE]},
- {id:'friends',room:'terrace',name:'The friends at the railing',x:30,y:49,w:18,h:15,talk:['Every friendship I have now started with someone saying "want to come?"'],choices:[{label:'Say yes',fn:()=>say('The friends',['Concerts. Trips. New food. Any adventure, honestly.','If someone says "want to come?" the answer is yes.'],[BYE])},BYE]},
+ {id:'dinner',room:'terrace',name:'The dinner table',x:52,y:77,w:50,h:30,talk:['Honestly? I eat the same few things almost every day.','Yogurt, black cold brew, ground beef, gold potatoes, my own ground turkey tacos, and my special eggs with chia seeds on sourdough.'],choices:[{label:'Ever try anything new?',fn:()=>say('The dinner table',['Morocco pushed me to eat things I never would have at home.','That trip got me out of my shell more than anywhere.'],[BYE])},BYE]},
+ {id:'friends',room:'terrace',name:'The friends at the railing',x:30,y:49,w:18,h:15,talk:['Some of my favorite nights have been concerts.','Six shows so far. Two on the dream list.'],choices:[{label:'See my ticket stubs',fn:()=>{collect('ticket');experience('Ticket stubs',concertsExperience)}},BYE]},
  {id:'lights',room:'terrace',name:'The string lights',x:58,y:9,w:60,h:14,talk:['Spontaneous plans look better under string lights.'],choices:[BYE]},
- {id:'farcity',room:'terrace',name:'The far city',x:82,y:40,w:30,h:26,talk:['Somewhere out there: a trip I have not booked yet.'],choices:[{label:'Plan something',fn:()=>ticket()},BYE]},
+ {id:'farcity',room:'terrace',name:'The far city',x:82,y:40,w:30,h:26,talk:['I spent six months living in Barcelona.','I came home with a lot of postcards, and a longer list of places to see next.'],choices:[{label:'Look through the postcards',fn:()=>experience('Postcards',postcardsExperience)},BYE]},
  {id:'lantern',room:'terrace',name:'The lantern',x:6,y:60,w:8,h:12,talk:['Still lit. The conversation is still going.'],choices:[BYE]},
 
  // The Movement Studio — vitality
@@ -116,7 +116,7 @@ const INTRO={
   movement:'Strength training, yoga, walks. And running, which I am trying.',
   cinema:'Panem, Shutter Island, Entourage, Banksy. The rabbit holes live in here.',
   studio:'I want to feel like I am contributing to something bigger than myself.',
-  terrace:'Concerts, trips, new food, new experiences. Any adventure.',
+  terrace:'Six months in Barcelona, six concerts, and a long list of places I want to see next.',
   sanctuary:'Low lights, a show to fall asleep to, and being maximum cuddly.',
   workshop:'LEGO, puzzles, drawing, and finally learning to sew.'
 };
@@ -131,7 +131,7 @@ const ENDING_LAST='The world is my oyster.';
 /* ---------- The projector film: one scene per room ---------- */
 const FILM=[
   {room:'studio',caption:'Part of something bigger than me.'},
-  {room:'terrace',caption:'Concerts. Trips. New food. Any adventure.'},
+  {room:'terrace',caption:'Concerts, trips, and getting out of my shell.'},
   {room:'movement',caption:'Strong, flexible, still trying the running thing.'},
   {room:'workshop',caption:'LEGO, puzzles and a box full of memories.'},
   {room:'cinema',caption:'Follow every rabbit hole.'},
@@ -216,5 +216,36 @@ const NOW_SHOWING={
     ]}
   },
   done:'Punch a ticket when it is done. Your punches stay in this browser.'
+};
+
+/* ---------- The Terrace: postcards and ticket stubs ----------
+   Postcards: [place, the line on the back, 'fav' to star it].
+   Want a photo on one? Put it in assets/postcards/ and add it as a fourth item, e.g. 'assets/postcards/swiss.jpg'. */
+const POSTCARDS={
+  been:[
+    ['Barcelona','Home for six months while I studied abroad.'],
+    ['Switzerland','Where I conquered my fear of heights.','fav'],
+    ['Morocco','Four days on a bus and food I had never tried. Where I got out of my shell the most.','fav'],
+    ['Weekend trips','Amsterdam, Madrid, Milan and Portugal, all from Barcelona.']
+  ],
+  next:[
+    ['Japan','Somewhere that feels like the future.'],
+    ['South Korea','Same reason. I want to see the technology up close.'],
+    ['Canada','So close, and I still have not been.'],
+    ['Oregon','More of the nature here at home.'],
+    ['The Carolinas','And honestly, everywhere else in the US too.']
+  ]
+};
+/* Concerts: [artist, date, venue, note]. Dream shows have no date yet. */
+const CONCERTS={
+  seen:[
+    ['Billie Eilish','Feb 18, 2022','Madison Square Garden, NYC','Happier Than Ever Tour'],
+    ['Dom Dolla','Aug 30, 2024','Forest Hills Stadium, Queens',''],
+    ['Pierce the Veil','May 20, 2025','Madison Square Garden, NYC','I Can\u2019t Hear You Tour, with Sleeping With Sirens'],
+    ['The Weeknd','Jun 7, 2025','MetLife Stadium, NJ','After Hours Til Dawn, with Playboi Carti'],
+    ['Tame Impala','Apr 8, 2026','Passeig Ol\u00edmpic, Barcelona','While I was studying abroad'],
+    ['R\u00dcF\u00dcS DU SOL','Apr 24, 2026','Passeig Ol\u00edmpic, Barcelona','While I was studying abroad']
+  ],
+  dream:[['Eminem'],['Lana Del Rey']]
 };
 

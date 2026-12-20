@@ -88,3 +88,32 @@ function nowShowingExperience(){
   foot.textContent=N.done}
  render()
 }
+
+function postcardsExperience(){
+ experienceHead('Postcards');let tab='been';
+ const bar=el('div','','marquee-tabs'),rack=el('div','','postcard-rack'),foot=el('p','','small');bar.setAttribute('role','tablist');bar.setAttribute('aria-label','Postcards');
+ content.append(el('p','Flip a postcard to read the back.','small'),bar,rack,foot);
+ const tabs=[['been','Where I\u2019ve been'],['next','Where I\u2019m going']];
+ function render(){
+  bar.replaceChildren();tabs.forEach(([k,l])=>{const b=button(l,()=>{tab=k;render()},'marquee-tab'+(k===tab?' on':''));b.setAttribute('role','tab');b.setAttribute('aria-selected',String(k===tab));bar.append(b)});
+  rack.replaceChildren();
+  POSTCARDS[tab].forEach(([place,back,fav,photo],i)=>{
+   const card=el('button','','postcard'+(tab==='next'?' wish':'')+(fav==='fav'?' fav':''));card.type='button';card.setAttribute('aria-pressed','false');card.style.setProperty('--tilt',((i%3)-1)*1.4+'deg');
+   const front=el('span','','pc-front');if(photo){const img=el('img');img.src=photo;img.alt='';img.loading='lazy';front.append(img)}
+   front.append(el('span',tab==='next'?'Someday':'Greetings from','pc-kicker'),el('b',place,'pc-place'));if(fav==='fav')front.append(el('span','\u2605 Favorite','pc-fav'));
+   const backSide=el('span','','pc-back');backSide.append(el('span',back,'pc-note'),el('span','','pc-stamp'));
+   card.append(front,backSide);card.setAttribute('aria-label',place+(fav==='fav'?', a favorite':'')+'. '+back);
+   card.onclick=()=>{const on=card.classList.toggle('flipped');card.setAttribute('aria-pressed',String(on))};rack.append(card)});
+  foot.textContent=tab==='been'?'Studied abroad in Barcelona for six months, and traveled from there.':'Somewhere technologically advanced, and more of the nature at home.'}
+ render()
+}
+
+function concertsExperience(){
+ experienceHead('Ticket stubs');
+ content.append(el('p','Every show I have been to, and the two I am still waiting on.','small'));
+ const list=el('div','','stub-list concerts');
+ CONCERTS.seen.forEach(([artist,date,venue,note],i)=>{const s=el('article','','stub punched-in');const num=el('span',String(i+1).padStart(2,'0'),'stub-num'),txt=el('span','','stub-text');txt.append(el('b',artist),el('span',venue+(note?' \u00b7 '+note:''),'stub-note'));s.append(num,txt,el('span',date,'stub-date'));list.append(s)});
+ const dream=el('div','','stub-list concerts');
+ CONCERTS.dream.forEach(([artist])=>{const s=el('article','','stub dream');const txt=el('span','','stub-text');txt.append(el('b',artist),el('span','Admit one. Date to be announced.','stub-note'));s.append(el('span','\u2605','stub-num'),txt,el('span','Someday','stub-date'));dream.append(s)});
+ content.append(list,el('h3','The dream list','stub-heading'),dream)
+}
