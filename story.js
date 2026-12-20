@@ -63,10 +63,10 @@ const OBJECTS=[
  {id:'mug',room:'studio',name:'The coffee',x:50,y:70,w:7,h:9,talk:['Second cup. It is that kind of good day.'],choices:[BYE]},
 
  // The Terrace — connection & adventure
- {id:'dinner',room:'terrace',name:'The dinner table',x:52,y:77,w:50,h:30,talk:['Honestly? I eat the same few things almost every day.','Yogurt, black cold brew, ground beef, gold potatoes, my own ground turkey tacos, and my special eggs with chia seeds on sourdough.'],choices:[{label:'Ever try anything new?',fn:()=>say('The dinner table',['Morocco pushed me to eat things I never would have at home.','That trip got me out of my shell more than anywhere.'],[BYE])},BYE]},
- {id:'friends',room:'terrace',name:'The friends at the railing',x:30,y:49,w:18,h:15,talk:['Some of my favorite nights have been concerts.','Six shows so far. Two on the dream list.'],choices:[{label:'See my ticket stubs',fn:()=>{collect('ticket');experience('Ticket stubs',concertsExperience)}},BYE]},
+ {id:'dinner',room:'terrace',name:'The dinner table',x:52,y:77,w:50,h:30,talk:['Honestly? I eat the same few things almost every day.','Yogurt, black cold brew, ground beef, gold potatoes, my own ground turkey tacos, and my special eggs with chia seeds on sourdough.'],choices:[{label:'What about abroad?',fn:()=>say('The dinner table',['Abroad, we ate out constantly. In Barcelona you could get 1 euro tacos, and everything was still fresh and delicious.','I am not normally a food person, but it is hard not to get pulled into every cultural specialty. I felt so lucky to be trying so many new things.'],[BYE])},BYE]},
+ {id:'friends',room:'terrace',name:'The friends at the railing',x:30,y:49,w:18,h:15,talk:['Some of my favorite nights have been concerts.','Six shows so far. Two on the dream list.'],choices:[{label:'See my ticket stubs',fn:()=>{collect('ticket');experience('Ticket stubs',concertsExperience)}},{label:'The people I met abroad',fn:()=>say('The friends',['Abroad, I kept meeting friendly people from all over the world and trading stories about where we grew up.','Even people from the Midwest felt like they lived in a different US than me. The tri-state area can be a bubble.'],[BYE])},BYE]},
  {id:'lights',room:'terrace',name:'The string lights',x:58,y:9,w:60,h:14,talk:['Spontaneous plans look better under string lights.'],choices:[BYE]},
- {id:'farcity',room:'terrace',name:'The far city',x:82,y:40,w:30,h:26,talk:['I spent six months living in Barcelona.','I came home with a lot of postcards, and a longer list of places to see next.'],choices:[{label:'Look through the postcards',fn:()=>experience('Postcards',postcardsExperience)},BYE]},
+ {id:'farcity',room:'terrace',name:'The far city',x:82,y:40,w:30,h:26,talk:['I spent six months living in Barcelona, and traveled everywhere I could.','I felt true awe more times than I can count. I came home with a lot of postcards, and a longer list of places to see next.'],choices:[{label:'Look through the postcards',fn:()=>experience('Postcards',postcardsExperience)},BYE]},
  {id:'lantern',room:'terrace',name:'The lantern',x:6,y:60,w:8,h:12,talk:['Still lit. The conversation is still going.'],choices:[BYE]},
 
  // The Movement Studio — vitality
@@ -116,7 +116,7 @@ const INTRO={
   movement:'Strength training, yoga, walks. And running, which I am trying.',
   cinema:'Panem, Shutter Island, Entourage, Banksy. The rabbit holes live in here.',
   studio:'I want to feel like I am contributing to something bigger than myself.',
-  terrace:'Six months in Barcelona, six concerts, and a long list of places I want to see next.',
+  terrace:'Six months in Barcelona, a lot of trips, six concerts, and a long list of places I want to see next.',
   sanctuary:'Low lights, a show to fall asleep to, and being maximum cuddly.',
   workshop:'LEGO, puzzles, drawing, and finally learning to sew.'
 };
@@ -220,13 +220,17 @@ const NOW_SHOWING={
 
 /* ---------- The Terrace: postcards and ticket stubs ----------
    Postcards: [place, the line on the back, 'fav' to star it].
-   Want a photo on one? Put it in assets/postcards/ and add it as a fourth item, e.g. 'assets/postcards/swiss.jpg'. */
+   Optional extras, in order: a photo from assets/postcards/, where to center it, and a small line above the title (defaults to Greetings from). */
 const POSTCARDS={
   been:[
-    ['Barcelona','Home for six months while I studied abroad.'],
-    ['Switzerland','Where I conquered my fear of heights.','fav'],
-    ['Morocco','Four days on a bus and food I had never tried. Where I got out of my shell the most.','fav'],
-    ['Weekend trips','Amsterdam, Madrid, Milan and Portugal, all from Barcelona.']
+    ['Barcelona','Home for six months. My walk to class passed the Sagrada Família every day.','','assets/postcards/barcelona-sagrada.jpg','center 30%'],
+    ['Switzerland','Paragliding! I conquered my fear of heights, and it looked like a Mac wallpaper.','fav','assets/postcards/switzerland-paragliding.jpg','center 40%'],
+    ['Morocco','Four days on a bus, new food, and a desert that did not look real. I got out of my shell the most here.','fav','assets/postcards/morocco-desert.jpg','center 62%'],
+    ['Prague','My solo weekend. Very, very frightening. Very, very fun.'],
+    ['Art everywhere','Beautiful art wherever we went, and museums every weekend so I could nerd out.','','assets/postcards/barcelona-art.jpg','center 45%','Barcelona'],
+    ['Museo Alien','A museum all about the Alien films, run by one guy. My dad and I have seen them all. The detail was insane.','','','','A favorite museum'],
+    ['Sagrada, in LEGO','Even the LEGO store in Barcelona had one. Obviously I stopped.','','assets/postcards/lego-sagrada.jpg','center 35%','A LEGO store find'],
+    ['And the rest','London, Ireland, Valencia, Malta, Amsterdam, Madrid, Milan and Portugal.','','','','More trips']
   ],
   next:[
     ['Japan','Somewhere that feels like the future.'],

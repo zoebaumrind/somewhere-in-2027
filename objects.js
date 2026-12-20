@@ -97,14 +97,14 @@ function postcardsExperience(){
  function render(){
   bar.replaceChildren();tabs.forEach(([k,l])=>{const b=button(l,()=>{tab=k;render()},'marquee-tab'+(k===tab?' on':''));b.setAttribute('role','tab');b.setAttribute('aria-selected',String(k===tab));bar.append(b)});
   rack.replaceChildren();
-  POSTCARDS[tab].forEach(([place,back,fav,photo],i)=>{
+  POSTCARDS[tab].forEach(([place,back,fav,photo,pos,kicker],i)=>{
    const card=el('button','','postcard'+(tab==='next'?' wish':'')+(fav==='fav'?' fav':''));card.type='button';card.setAttribute('aria-pressed','false');card.style.setProperty('--tilt',((i%3)-1)*1.4+'deg');
-   const front=el('span','','pc-front');if(photo){const img=el('img');img.src=photo;img.alt='';img.loading='lazy';front.append(img)}
-   front.append(el('span',tab==='next'?'Someday':'Greetings from','pc-kicker'),el('b',place,'pc-place'));if(fav==='fav')front.append(el('span','\u2605 Favorite','pc-fav'));
-   const backSide=el('span','','pc-back');backSide.append(el('span',back,'pc-note'),el('span','','pc-stamp'));
+   const front=el('span','','pc-front');if(photo){const img=el('img');img.src=photo;img.alt='';img.loading='lazy';if(pos)img.style.objectPosition=pos;front.append(img,el('span','','pc-shade'))}
+   front.append(el('span',kicker||(tab==='next'?'Someday':'Greetings from'),'pc-kicker'),el('b',place,'pc-place'));if(fav==='fav')front.append(el('span','\u2605 Favorite','pc-fav'));
+   const backSide=el('span','','pc-back'+(back.length>80?' long':''));backSide.append(el('span',back,'pc-note'),el('span','','pc-stamp'));
    card.append(front,backSide);card.setAttribute('aria-label',place+(fav==='fav'?', a favorite':'')+'. '+back);
    card.onclick=()=>{const on=card.classList.toggle('flipped');card.setAttribute('aria-pressed',String(on))};rack.append(card)});
-  foot.textContent=tab==='been'?'Studied abroad in Barcelona for six months, and traveled from there.':'Somewhere technologically advanced, and more of the nature at home.'}
+  foot.textContent=tab==='been'?'Studied abroad in Barcelona for six months, and traveled from there. Photos are mine.':'Somewhere technologically advanced, and more of the nature at home.'}
  render()
 }
 

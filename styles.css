@@ -461,3 +461,10 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .pc-back{background-image:none;justify-content:center;padding:14px 46px 14px 16px}
 .pc-note{width:auto;font-size:18px;line-height:1.12}
 @media(max-width:650px){.pc-back{padding:10px 40px 10px 12px}.pc-note{font-size:15.5px;width:auto}.pc-stamp{width:24px;height:30px;top:8px;right:8px}}
+.pc-shade{position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,transparent 35%,#2a1830d9)}
+.pc-front .pc-kicker,.pc-front .pc-place,.pc-front .pc-fav{position:relative;z-index:1}
+.pc-front .pc-fav{position:absolute}
+.pc-front img~.pc-kicker,.pc-front img~.pc-place{text-shadow:0 1px 8px #000b}
+.postcard{aspect-ratio:4/3}
+.pc-back.long .pc-note{font-size:16px;line-height:1.1}
+@media(max-width:650px){.pc-back.long .pc-note{font-size:14px}.pc-back{padding:9px 34px 9px 11px}.pc-place{font-size:24px}}
