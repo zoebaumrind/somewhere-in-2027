@@ -371,3 +371,30 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .spine-title{position:absolute;translate:-50% -50%;writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;font-family:Jost,"Trebuchet MS",sans-serif;font-weight:700;letter-spacing:.02em;line-height:1;color:#f3e1c4;text-shadow:0 0 .15em #1e0f0c,0 0 .3em #1e0f0ccc;opacity:.92}
 .spine-title.dark{color:#3b2620;text-shadow:0 0 .2em #f6ead8}
 .page-title{position:absolute;left:38.6%;top:75.4%;translate:-50% -50%;rotate:-24deg;font:700 .9cqh/1 Jost,"Trebuchet MS",sans-serif;letter-spacing:.12em;color:#4a2f2a;opacity:.85;white-space:nowrap}
+
+/* Now showing: the cinema screen's marquee */
+.marquee{border:1px solid #f3c98a66;border-radius:10px;padding:12px 16px;background:radial-gradient(circle at 50% -40%,#f3c98a33,transparent 70%),#1d161f;box-shadow:inset 0 0 0 4px #1d161f,inset 0 0 0 5px #f3c98a40;text-align:center}
+.marquee-kicker{display:block;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:#f3c98a;text-shadow:0 0 10px #f3c98a99}
+.object-panel.experience .marquee-line{margin:6px auto 0;max-width:52ch;font-size:15px;color:#f6e6d8}
+.marquee-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 12px}
+.marquee-tab{border:1px solid #f2d4c970;background:#ffffff0a;color:#fff0e6;border-radius:999px;padding:7px 13px;min-height:40px;font:inherit;font-size:14px;cursor:pointer}
+.marquee-tab.on{background:#e4b4b3;color:#43323d;border-color:#e4b4b3}
+.marquee-tab:hover:not(.on){background:#fff6eb26}
+.stub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.stub-list{display:flex;flex-direction:column;gap:7px}
+.stub-grid+.small,.stub-list+.small{margin:12px 0 0}
+.stub{position:relative;display:flex;flex-direction:column;gap:3px;text-align:left;background:#fff3e2;color:#473940;border:0;border-radius:6px;padding:10px 14px;font:inherit;--notch:radial-gradient(circle at 0 50%,transparent 7px,#000 7.5px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 7px,#000 7.5px) right/51% 100% no-repeat;-webkit-mask:var(--notch);mask:var(--notch)}
+.stub b{font-size:16px;line-height:1.15;color:#3e2a3d}
+.stub-note{font-size:13.5px;line-height:1.35;color:#7d6066}
+.stub.gold{background:linear-gradient(160deg,#fff3e2,#f6dcc0)}
+.stub-stars{font-size:11px;letter-spacing:.12em;color:#b46f87}
+.stub-list .stub{flex-direction:row;align-items:center;gap:12px;cursor:pointer;padding:9px 16px;min-height:52px;transition:transform .15s ease,background .15s ease}
+.stub-list .stub:hover,.stub-list .stub:focus-visible{transform:translateX(3px);background:#ffe9d3}
+.stub-num{font-size:12px;font-weight:700;color:#b46f87;border-right:1.5px dashed #c9a79c;padding-right:12px;align-self:stretch;display:flex;align-items:center}
+.stub-text{flex:1;display:flex;flex-direction:column;gap:2px}
+.stub-hole{width:18px;height:18px;border-radius:50%;border:1.5px dashed #b48b8c;flex:none}
+.stub.punched{background:#e9d6cb}
+.stub.punched b{text-decoration:line-through;text-decoration-color:#b46f87;text-decoration-thickness:2px;color:#7d6066}
+.stub.punched .stub-hole{background:#29252c;border:1.5px solid #29252c;box-shadow:inset 0 2px 3px #000}
+@media(max-width:650px){.stub-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stub-list .stub{padding:8px 13px}}
+@media(prefers-reduced-motion:reduce){.stub-list .stub{transition:none}}

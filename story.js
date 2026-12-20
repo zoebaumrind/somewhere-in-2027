@@ -95,7 +95,7 @@ const OBJECTS=[
    {label:'Why can I not stop reading?',fn:()=>say('The Hunger Games',['It is a story about an audience. Sponsors, ratings, costumes, a love story played for the cameras.','Which is basically marketing. Which is basically my major.'],[{label:'Follow the rabbit hole',fn:()=>say('The rabbit hole',['The Hunger Games, then reality TV, then spectacle and celebrity, then modern fandom.','Cinna understood branding better than anyone in the Capitol.'],[BYE])},BYE])},BYE]},
  {id:'reels',room:'cinema',name:'The film reels',x:60,y:85,w:15,h:20,talk:['Film canisters, and a strip of film unspooling across the rug.','One of them is labeled Shutter Island.'],choices:[{label:'Pick it up',fn:()=>{say('The film reels',['I already know the twist. I would still watch it again.','How does Scorsese build that much dread?'],[BYE]);collect('reel')}},BYE]},
  {id:'window-c',room:'cinema',name:'The window',x:66,y:34,w:30,h:56,talk:['Glass towers covered in flowers. It looks like the opening shot of something.'],choices:[BYE]},
- {id:'screen',room:'cinema',name:'The screen',x:94,y:36,w:12,h:55,talk:['Queued up next: Entourage.','Research, obviously. Somebody has to understand how Ari Gold thinks.'],choices:[{label:'Start the film instead',fn:()=>experience('The projector',cinemaExperience)},BYE]},
+ {id:'screen',room:'cinema',name:'The screen',x:94,y:36,w:12,h:55,talk:['Queued up next: Entourage.','Research, obviously. Somebody has to understand how Ari Gold thinks.'],choices:[{label:'See what else is queued up',fn:()=>experience('Now showing',nowShowingExperience)},{label:'Start the film instead',fn:()=>experience('The projector',cinemaExperience)},BYE]},
 
  // The Workshop — play & creation
  {id:'shelf',room:'workshop',name:'The shelf of jars',x:16,y:13,w:30,h:22,talk:['Jars of little things I have collected over the years. Ticket stubs, notes, tiny souvenirs.'],choices:[{label:'Start the memories box',fn:()=>say('The shelf of jars',['A box, or a journal, that goes back over all the fun memories.','With the little things glued right in.'],[{label:'Open the memories journal',fn:()=>experience('My memories journal',scrapbookExperience)},BYE])},BYE]},
@@ -146,3 +146,75 @@ const SPINES=[
   ['The Hunger Games',2.4,30.6,40,1.1],['Catching Fire',3.9,30.4,40,1.1],['Mockingjay',5.3,31,40,1.1,'dark'],['Songbirds & Snakes',6.65,31,40,1],['Sunrise on the Reaping',7.95,31.5,40,1],
   ['Shutter Island',9.4,17,24.5,1.1],['Coraline',10.6,18,25,.9],['Wall and Piece',11.7,18.5,25,.9],['The Virgin Suicides',12.85,19,25.5,.8],['Fight Club',13.85,19,25.5,.8],['Speak',14.9,19,25.5,.8]
 ];
+
+/* ---------- Now showing: the screen's marquee ----------
+   Built from my Letterboxd and Goodreads (Dec 2026). Add, remove or rewrite anything.
+   Each item: [title, a note in my words]. "Up next" items can be punched as done. */
+const NOW_SHOWING={
+  intro:'302 films logged. 15 got five stars. Here is the wall of fame, and everything queued up for 2027.',
+  pattern:'What my five stars have in common: someone quietly coming apart, usually with a twist. Plus a little chaos, and Coraline forever.',
+  fiveStars:[
+    ['Black Swan','The blueprint.'],
+    ['Gone Girl','Read it, watched it, still not over it.'],
+    ['The Virgin Suicides','Dreamy and devastating.'],
+    ['Hereditary','On my GOATs list.'],
+    ['Midsommar','The other GOAT.'],
+    ['I, Tonya','Villain, victim, both.'],
+    ['Annihilation','Beautiful and terrifying.'],
+    ['The Shining','Classic for a reason.'],
+    ['Get Out','Every detail matters.'],
+    ['The Sixth Sense','A twist that still holds up.'],
+    ['Bodies Bodies Bodies','Chaos, perfectly cast.'],
+    ['Ma','Need Ma 2 ASAP.'],
+    ['Cyberbully','No notes.'],
+    ['Anastasia','YESSSSS.'],
+    ['Coraline','My comfort movie, always.']
+  ],
+  queue:{
+    films:{label:'Films',items:[
+      ['Perfect Blue','The anime Black Swan borrowed from.'],
+      ['Ex Machina','Same director as Annihilation.'],
+      ['The Others','For anyone who loved The Sixth Sense.'],
+      ['Nope','Get Out got five stars. Us got four and a half. Next.'],
+      ['Weapons','Grounded horror, already on my watchlist.'],
+      ['Spencer','A slow unraveling. Black Swan meets I, Tonya.'],
+      ['Beau Is Afraid','Ari Aster, obviously.'],
+      ['Fresh','For the Ma side of me.'],
+      ['Memento','Another one where I want to be fooled.'],
+      ['Pulp Fiction','Rewatch. I forgot what it is about.']
+    ]},
+    books:{label:'Books',items:[
+      ['Mockingjay','Two books in, both 4.75 stars.'],
+      ['Sunrise on the Reaping','Then the prequel the movie came from.'],
+      ['Bunny','Mona Awad, her fastest and funniest.'],
+      ['The Eyes Are the Best Part','Shelved it twice. Time to read it.'],
+      ['The Virgin Suicides','A five-star movie. Now the book.'],
+      ['Sharp Objects','Gillian Flynn before Gone Girl.'],
+      ['We Have Always Lived in the Castle','Short, strange, unreliable.'],
+      ['The Last House on Needless Street','For a twist I will not see coming.'],
+      ['My Year of Rest and Relaxation','Been on the list forever.']
+    ]},
+    shows:{label:'Shows',items:[
+      ['Entourage','Currently watching. Love it.'],
+      ['Abbott Elementary','The Office was perfect. This is next.'],
+      ['Yellowjackets','Teen girls, survival, a 90s soundtrack.'],
+      ['Severance','Black Mirror, but a long story.'],
+      ['Succession','Everyone says so.'],
+      ['Mad Men','Marketing major homework.'],
+      ['30 Rock','Comedy after The Office.'],
+      ['Fleabag','Short, funny, devastating.']
+    ]},
+    games:{label:'Games',items:[
+      ['Immortality','A mystery told through old film footage.'],
+      ['Oxenfree','Life Is Strange energy.'],
+      ['Signalis','For the SOMA in me.'],
+      ['Inscryption','Stanley Parable-level weird.'],
+      ['Doki Doki Literature Club','Go in knowing nothing.'],
+      ['Heavy Rain','On the watch list for ages.'],
+      ['The Forgotten City','A time loop mystery.'],
+      ['BioShock','The classic I have never played.']
+    ]}
+  },
+  done:'Punch a ticket when it is done. Your punches stay in this browser.'
+};
+

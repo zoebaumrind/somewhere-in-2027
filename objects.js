@@ -68,3 +68,23 @@ function cinemaExperience(){experienceHead('The projector');const cinema=el('div
  function schedule(){clear();start=performance.now();timer=setTimeout(()=>{if(!playing)return;if(i===scenes.length-1){playing=false;screen.className='film-screen paused';status.textContent='End of film';play.textContent='▶ Replay';ended=true;i=0;remaining=6600;return}i++;show(i);schedule()},remaining)}
  controls.append(play,next,stop);objectCleanup=()=>{clear();playing=false};
 }
+
+const QUEUE_KEY='somewhere2027-queue-v1';
+let punched=storageGet(QUEUE_KEY,{});if(!punched||typeof punched!=='object'||Array.isArray(punched))punched={};
+function nowShowingExperience(){
+ const N=NOW_SHOWING,tabs=[['stars','Five stars'],...Object.entries(N.queue).map(([k,v])=>[k,v.label])];let tab='stars';
+ experienceHead('Now showing');
+ const marquee=el('div','','marquee');marquee.append(el('span','Tonight · 2027','marquee-kicker'),el('p',N.intro,'marquee-line'));
+ const bar=el('div','','marquee-tabs'),board=el('div'),foot=el('p','','small');bar.setAttribute('role','tablist');bar.setAttribute('aria-label','Now showing');
+ content.append(marquee,bar,board,foot);
+ function count(k){const items=N.queue[k].items;return items.filter(([t])=>punched[k+':'+t]).length}
+ function render(){
+  bar.replaceChildren();tabs.forEach(([k,label])=>{const b=button(k==='stars'?label:label+' · '+count(k)+'/'+N.queue[k].items.length,()=>{tab=k;render()},'marquee-tab'+(k===tab?' on':''));b.setAttribute('role','tab');b.setAttribute('aria-selected',String(k===tab));bar.append(b)});
+  board.replaceChildren();
+  if(tab==='stars'){board.className='stub-grid';N.fiveStars.forEach(([t,note])=>{const s=el('article','','stub gold');s.append(el('span','★★★★★','stub-stars'),el('b',t),el('span',note,'stub-note'));board.append(s)});foot.textContent=N.pattern;return}
+  board.className='stub-list';N.queue[tab].items.forEach(([t,note],i)=>{const key=tab+':'+t,on=!!punched[key];const s=el('button','','stub'+(on?' punched':''));s.type='button';s.setAttribute('aria-pressed',String(on));s.setAttribute('aria-label',t+(on?', done':', not done yet')+'. '+note);
+   const num=el('span',String(i+1).padStart(2,'0'),'stub-num'),txt=el('span','','stub-text');txt.append(el('b',t),el('span',note,'stub-note'));s.append(num,txt,el('span','','stub-hole'));
+   s.onclick=()=>{if(punched[key])delete punched[key];else punched[key]=true;if(!storageSet(QUEUE_KEY,punched))toast('Saved for this session only.');else if(punched[key])toast('Ticket punched: '+t);render();board.querySelectorAll('.stub')[i]?.focus({preventScroll:true})};board.append(s)});
+  foot.textContent=N.done}
+ render()
+}
