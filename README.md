@@ -2,6 +2,10 @@
 
 An interactive, illustrated pink-solarpunk world exploring my vision for 2027.
 
+**[▶ Step inside](https://zoebaumrind.github.io/somewhere-in-2027/)**
+
+![The opening scene: a pink solarpunk city through a round window, with a telescope and a Step inside button](assets/preview.jpg)
+
 ## Explore
 A point-and-click walk through the life I'm building. It opens on an open window and a horizon. Step inside the living room, then wander six rooms:
 
