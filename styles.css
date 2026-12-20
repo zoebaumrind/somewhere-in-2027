@@ -363,3 +363,11 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .floater{position:absolute;bottom:-40px;font:34px/1 "Segoe UI Symbol","Apple Symbols",sans-serif;color:#fff1d6;text-shadow:0 0 18px #ffd8a8;animation:float-up 9s ease-in var(--d) both}
 @keyframes float-up{0%{transform:translate(0,0);opacity:0}15%{opacity:1}100%{transform:translate(var(--x),-95vh);opacity:0}}
 @media(max-width:700px){.chip.hint .lbl{display:none}.door-sign{font-size:12px;padding:5px 9px}.door-sign small{display:none}}
+
+/* Real titles on the painted Cinema bookshelf */
+.camera{container-type:size}
+.spines{position:absolute;inset:0;pointer-events:none;display:none;z-index:1}
+.world.in-cinema .spines{display:block}
+.spine-title{position:absolute;translate:-50% -50%;writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;font-family:Jost,"Trebuchet MS",sans-serif;font-weight:700;letter-spacing:.02em;line-height:1;color:#f3e1c4;text-shadow:0 0 .15em #1e0f0c,0 0 .3em #1e0f0ccc;opacity:.92}
+.spine-title.dark{color:#3b2620;text-shadow:0 0 .2em #f6ead8}
+.page-title{position:absolute;left:38.6%;top:75.4%;translate:-50% -50%;rotate:-24deg;font:700 .9cqh/1 Jost,"Trebuchet MS",sans-serif;letter-spacing:.12em;color:#4a2f2a;opacity:.85;white-space:nowrap}

@@ -13,7 +13,7 @@ let toastTimer;function toast(t){const n=$('#toast');n.textContent=t;n.classList
 function load(key,fallback){try{const v=JSON.parse(localStorage.getItem(key));return v??fallback}catch{return fallback}}
 function store(key,v){try{localStorage.setItem(key,JSON.stringify(v));return true}catch{return false}}
 
-let found=load('somewhere2027-keepsakes',[]);if(!Array.isArray(found))found=[];
+let found=load('somewhere2027-keepsakes',[]);if(!Array.isArray(found))found=[];found=found.filter(k=>KEEPSAKES[k]);
 let memories=load('somewhere2027-memories',[]);if(!Array.isArray(memories))memories=[];
 let visited=load('somewhere2027-visited',[]);if(!Array.isArray(visited))visited=[];
 function persist(){return store('somewhere2027-memories',memories)}
@@ -22,6 +22,8 @@ function updateKeep(){$('#keepCount').textContent=found.length+'/6'}
 
 const byId=id=>OBJECTS.find(o=>o.id===id);
 let adv=Math.floor(Math.random()*ADVENTURES.length);
+let sleepI=Math.floor(Math.random()*SLEEP_SHOWS.length);
+function sleepShow(){sleepI=(sleepI+1)%SLEEP_SHOWS.length;say('Tonight',[SLEEP_SHOWS[sleepI]],[{label:'Something else',fn:sleepShow},BYE])}
 function ticket(){adv=(adv+1)%ADVENTURES.length;say('Admit one',[ADVENTURES[adv]],[{label:'Another one',fn:()=>ticket()},BYE],{ticket:true})}
 
 /* ---------- Dialogue ---------- */
@@ -151,7 +153,12 @@ OBJECTS.forEach((o,i)=>{
   hs.append(b);
 });
 addEventListener('pointermove',e=>{if(e.pointerType==='mouse')tag.style.transform=`translate(${e.clientX}px,${e.clientY-14}px)`});
-function markHotspots(){document.querySelectorAll('.hotspot').forEach(b=>{const on=b.dataset.room===room;b.hidden=!on;b.classList.toggle('new',!visited.includes(b.dataset.id)&&!b.classList.contains('door'))})}
+const spineLayer=el('div','','spines');spineLayer.setAttribute('aria-hidden','true');camera.append(spineLayer);
+SPINES.forEach(([t,x,top,bot,w,dark])=>{const n=el('span',t,'spine-title'+(dark?' dark':''));const h=bot-top;
+  // fit the title inside the spine: font size in container height units
+  const f=Math.min(h/(t.length*.56),w*(836/470)*.78);n.style.cssText=`left:${x}%;top:${top+h/2}%;font-size:${f.toFixed(3)}cqh`;spineLayer.append(n)});
+{const pt=el('span','THE HUNGER GAMES','page-title');spineLayer.append(pt)}
+function markHotspots(){world.classList.toggle('in-cinema',room==='cinema');document.querySelectorAll('.hotspot').forEach(b=>{const on=b.dataset.room===room;b.hidden=!on;b.classList.toggle('new',!visited.includes(b.dataset.id)&&!b.classList.contains('door'))})}
 let hintT;
 function revealAll(){
   world.classList.add('reveal');const box=$('#hintLabels');box.replaceChildren();
