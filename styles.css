@@ -54,3 +54,23 @@
 .world.motion-paused .petal,.world.motion-paused .firefly,.world.motion-paused .star{visibility:hidden}
 @media(prefers-reduced-motion:reduce){.petal,.firefly,.star{display:none!important}.foliage{display:none}}
 .world.night .petal,.world.night .sky-breath,.world.night .sun-warmth,.world.night .floor-light,.world.lamp .sun-warmth{visibility:hidden}
+
+/* Custom, self-hosted typography: geometric retro-futurist interface and actual handwritten notes. */
+@font-face{font-family:Jost;src:url("assets/fonts/jost-regular.woff") format("woff");font-display:swap;font-weight:400}
+@font-face{font-family:Jost;src:url("assets/fonts/jost-bold.woff") format("woff");font-display:swap;font-weight:700}
+@font-face{font-family:Caveat;src:url("assets/fonts/caveat-bold.woff") format("woff");font-display:swap;font-weight:700}
+:root{font-family:Jost,"Trebuchet MS",Arial,sans-serif}
+.top h1{font-family:Jost,"Trebuchet MS",sans-serif;font-size:clamp(24px,2.6vw,36px);font-weight:400;line-height:.94;letter-spacing:.035em;text-transform:lowercase;text-shadow:0 2px 14px #23132cbd}
+.top h1 .yearmark{display:block;font-size:12px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;margin-top:8px;padding-left:2px;line-height:1.1;color:#ffe9d2}
+.panel-inner h2{font-family:Jost,"Trebuchet MS",sans-serif;font-size:clamp(27px,2.9vw,36px);font-weight:700;line-height:1.08;letter-spacing:-.025em}
+.panel-inner p,.detail,.memory{font-family:Jost,"Trebuchet MS",sans-serif;font-size:16px;line-height:1.48}
+.paper p,.scribble{font-family:Caveat,"Segoe Print",cursive;font-style:normal;font-weight:700;font-size:25px;line-height:1.14;letter-spacing:0}
+.panel-inner .small{font-size:13px!important}
+.tile{font:700 15px/1.24 Jost,"Trebuchet MS",sans-serif}
+.tile span,.symbol,.glass.icon{font-family:"Segoe UI Symbol","Apple Symbols",sans-serif}
+.glass.icon{font-size:21px;font-weight:400;font-style:normal}
+.tool,.hotspot .hover-label,.room-tip,.toast{font-family:Jost,"Trebuchet MS",sans-serif;font-size:14px}
+.plain,.outline,.primary,.rail button,.journal-form label{font-family:Jost,"Trebuchet MS",sans-serif;font-size:13px;font-weight:700}
+.list-btn{font-family:Jost,"Trebuchet MS",sans-serif;font-size:16px}
+.rail button{line-height:1.18}
+@media(max-width:650px){.top h1{font-size:25px}.top h1 .yearmark{font-size:10px;margin-top:6px}.tool{font-size:11px}.paper p{font-size:24px}.room-tip{font-size:12px}}

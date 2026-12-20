@@ -13,6 +13,7 @@ Open `index.html` in a browser, or serve the repository with a local static web 
 - `styles.css` — visual design, lighting and animation
 - `app.js` — interactive objects, audio, and memory journal
 - `assets/home.png` — original generated illustration
+- `assets/fonts/` — self-hosted Jost and Caveat fonts; SIL Open Font License copies included
 - `assets/sunset-piano.mp3` — original piano arrangement, rendered with a General MIDI piano soundfont
 
 Journal entries stay in the browser's local storage and can be exported. No personal journal data is committed to GitHub.
