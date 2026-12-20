@@ -3,7 +3,16 @@
 An interactive, illustrated pink-solarpunk world exploring my vision for 2027.
 
 ## Explore
-A first-person point-and-click environment about purpose, connection, curiosity, movement, creativity, and rest. Explore the apartment, switch between morning, sunset, and night, interact with objects, discover hidden details, and keep a private memory journal. An optional original soft piano loop is available.
+A point-and-click walk through the life I'm building. It opens on an open window and a horizon, then you step inside and wander six rooms:
+
+- **The Studio** (purpose): the city where the career happens, and a telescope with a secret
+- **The Curiosity Cinema** (discovery): the bookshelf, the record player and a projector
+- **The Movement Studio** (vitality)
+- **The Terrace** (connection & adventure)
+- **The Sanctuary** (peace & self-trust): the bed, the lamp and the mirror
+- **The Workshop** (play & creation): the sketchbook scrapbook
+
+Click anything and I'll tell you what I think about it, adventure-game style, with choices. Each room hides one keepsake. Collect all six and look through the telescope. The scene fits any window size, and on phones you can swipe to look around.
 
 ## Run locally
 Open `index.html` in a browser, or serve the repository with a local static web server. No dependencies, API keys, or backend are required.
@@ -11,7 +20,7 @@ Open `index.html` in a browser, or serve the repository with a local static web 
 ## Project structure
 - `index.html` — scene and interface
 - `styles.css` — visual design, lighting and animation
-- `app.js` — room navigation, audio, and memory journal
+- `app.js` — rooms, camera, dialogue, keepsakes, audio and the memory journal
 - `objects.js` — interactive books, editable scrapbook, personal mirror, and projector
 - `assets/home.png` — original generated illustration
 - `assets/montage.png` — four original illustrated film frames
