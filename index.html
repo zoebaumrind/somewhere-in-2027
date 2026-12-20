@@ -1,17 +1,24 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#433246"><title>Somewhere in 2027</title><link rel="stylesheet" href="styles.css?v=2"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#433246"><title>Somewhere in 2027</title><link rel="stylesheet" href="styles.css?v=3"></head>
 <body>
 <main class="world" id="world">
   <div class="viewport" id="viewport" aria-label="Explore the apartment">
     <div class="stage" id="stage">
       <div class="camera" id="camera">
         <img class="art" id="art" src="assets/home.png" alt="A lush pink solarpunk apartment overlooking a city at sunset" draggable="false">
-        <div class="light" aria-hidden="true"></div><div class="stars" id="stars" aria-hidden="true"></div><div id="hotspots"></div>
+        <div class="light" aria-hidden="true"></div>
+        <div class="living-world" id="livingWorld" aria-hidden="true">
+          <div class="foliage foliage-left"></div><div class="foliage foliage-right"></div>
+          <div class="sky-breath"></div><div class="sun-warmth"></div>
+          <div class="waterfall"><i></i><i></i><i></i></div>
+          <div class="lamplight shelf"></div><div class="lamplight candle"></div><div class="lamplight desk"></div><div class="lamplight bedroom"></div>
+          <div class="floor-light"></div><div id="outdoorLife"></div><div id="cityLights"></div>
+        </div><div class="stars" id="stars" aria-hidden="true"></div><div id="hotspots"></div>
       </div>
     </div>
   </div>
-  <header class="top"><h1>Somewhere <i>in</i> 2027</h1><div class="top-right"><button class="glass icon" id="help" aria-label="How to explore" title="How to explore">?</button></div></header>
+  <header class="top"><h1>Somewhere <i>in</i> 2027</h1><div class="top-right"><button class="glass icon motion-control" id="motion" aria-label="Pause ambient animations" aria-pressed="false" title="Pause ambient animations">Ⅱ</button><button class="glass icon" id="help" aria-label="How to explore" title="How to explore">?</button></div></header>
   <div class="room-tip" id="roomTip" role="status">Look around. See what catches your eye.</div>
   <nav class="dock" aria-label="Room controls">
     <button class="glass tool" id="time" aria-label="Change lighting"><span class="symbol" aria-hidden="true">☀</span><span id="timeLabel">Sunset</span></button>
@@ -26,4 +33,4 @@
   <div class="toast" id="toast" role="status"></div>
   <audio id="piano" src="assets/sunset-piano.mp3" preload="none" loop></audio>
 </main>
-<script src="app.js?v=2"></script></body></html>
+<script src="app.js?v=3"></script></body></html>
