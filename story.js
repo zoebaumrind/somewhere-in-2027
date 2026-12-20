@@ -19,7 +19,7 @@ const ROOMS={
   studio:{name:'The Studio',sub:'Purpose',img:'assets/rooms/studio.jpg',c:[35,60],z:1,zp:1,left:'cinema',right:'terrace'},
   terrace:{name:'The Terrace',sub:'Connection & adventure',img:'assets/rooms/terrace.jpg',c:[50,60],z:1,zp:1,left:'studio',right:'sanctuary'},
   sanctuary:{name:'The Sanctuary',sub:'Peace & self-trust',img:'assets/rooms/sanctuary.jpg',c:[45,60],z:1,zp:1,left:'terrace',right:'workshop'},
-  workshop:{name:'The Workshop',sub:'Play & creation',c:[83,78],z:2.3,zp:1.3,left:'sanctuary',right:null},
+  workshop:{name:'The Workshop',sub:'Play & creation',img:'assets/rooms/workshop.jpg',c:[40,62],z:1,zp:1,left:'sanctuary',right:null},
   // camera-only views of the living room art
   horizon:{c:[54,30],z:1.75,zp:1.05},
   end:{c:[62,24],z:4,zp:2.4}
@@ -92,13 +92,15 @@ const OBJECTS=[
  {id:'crystal',room:'cinema',name:'The salt lamp',x:31,y:35,w:4,h:7,talk:['Glows like it knows something.'],choices:[BYE]},
 
  // The Workshop — play & creation
- {id:'sketchbook',room:'workshop',name:'The sketchbook',x:83,y:82,w:16,h:12,talk:['A place for making things that never need to go on my portfolio.'],choices:[{label:'Open the scrapbook',fn:()=>experience('The sketchbook',scrapbookExperience)},BYE]},
- {id:'brushes',room:'workshop',name:'The pencil cups',x:80,y:72,w:8,h:10,talk:['What would I make today?'],choices:[
-   {label:'Build something pointless',fn:()=>{say('The pencil cups',['A LEGO brick, rolling around between the brushes. Perfect.'],[BYE]);collect('brick')}},
-   {label:'Cut up a magazine',fn:()=>say('The pencil cups',['Cut, layer, combine. Keep whatever feels like me.'],[BYE])},
-   {label:'Start the weird idea',fn:()=>say('The pencil cups',['The one I keep thinking about. Today, badly, on purpose.'],[BYE])},BYE]},
- {id:'paints',room:'workshop',name:'The watercolors',x:77,y:91,w:10,h:6,talk:['Twelve colors. Zero pressure to be good at this.'],choices:[{label:'Paint something',fn:()=>experience('The sketchbook',scrapbookExperience)},BYE]},
- {id:'desklamp',room:'workshop',name:'The desk lamp',x:97,y:59,w:6,h:12,talk:['The light that stays on when I lose track of time making something.'],choices:[BYE]}
+ {id:'shelf',room:'workshop',name:'The shelf',x:16,y:13,w:30,h:22,talk:['Little jars, old pots and the books I reach for when I want to start something.'],choices:[BYE]},
+ {id:'corkboard',room:'workshop',name:'The corkboard',x:12,y:46,w:24,h:33,talk:['Unfinished projects, pinned up so I remember they exist.'],choices:[{label:'Start the weird idea',fn:()=>say('The corkboard',['The one I keep thinking about. Today, badly, on purpose.'],[BYE])},BYE]},
+ {id:'brushes',room:'workshop',name:'The brush jars',x:43,y:52,w:11,h:17,talk:['What would I make today?'],choices:[{label:'Paint something',fn:()=>experience('The sketchbook',scrapbookExperience)},BYE]},
+ {id:'lego',room:'workshop',name:'The LEGO pile',x:34,y:63,w:18,h:12,talk:['A pile of bricks with no instructions. Even better.'],choices:[{label:'Build something pointless',fn:()=>{say('The LEGO pile',['A tiny tower, slightly crooked. Perfect.','One brick goes in my pocket.'],[BYE]);collect('brick')}},BYE]},
+ {id:'sketchbook',room:'workshop',name:'The sketchbook',x:47,y:67,w:22,h:12,talk:['A place for making things that never need to go on my portfolio.'],choices:[{label:'Open the scrapbook',fn:()=>experience('The sketchbook',scrapbookExperience)},BYE]},
+ {id:'paints',room:'workshop',name:'The watercolors',x:62,y:69,w:12,h:10,talk:['Six colors. Zero pressure to be good at this.'],choices:[{label:'Paint something',fn:()=>experience('The sketchbook',scrapbookExperience)},BYE]},
+ {id:'clippings',room:'workshop',name:'The scissors and clippings',x:77,y:78,w:30,h:18,talk:['Old postcards, pressed leaves, magazine pages.'],choices:[{label:'Make a collage',fn:()=>say('The clippings',['Cut, layer, combine. Keep whatever feels like me.'],[BYE])},BYE]},
+ {id:'window-w',room:'workshop',name:'The window',x:64,y:28,w:36,h:44,talk:['Green towers and wind turbines. Good thinking view.'],choices:[BYE]},
+ {id:'desklamp',room:'workshop',name:'The desk lamp',x:86,y:50,w:12,h:30,talk:['The light that stays on when I lose track of time making something.'],choices:[BYE]}
 ];
 const TELESCOPE=['Leave a little room for the things you do not know you are going to love yet.','There is a version of this year you have not imagined. That is a good thing.','Zoom out. It is bigger than it looks from in here.','Something good is closer than the horizon.'];
 const ADVENTURES=['Try a new class with a friend.','A movie screening, then talking about it for hours.','A dinner where everyone brings something.','A museum or gallery I have never been to.','Live music somewhere new.','A day trip with no complicated itinerary.','Go even if I do not know anyone there.'];

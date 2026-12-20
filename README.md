@@ -10,7 +10,7 @@ A point-and-click walk through the life I'm building. It opens on an open window
 - **The Movement Studio** (vitality): the mat, the weights and a dance barre
 - **The Sanctuary** (peace & self-trust): the bed, the lamp, the journal and a window to write on
 - **The Curiosity Cinema** (discovery): the bookshelf, the record player and a projector film
-- **The Workshop** (play & creation): the sketchbook scrapbook and the pencil cups
+- **The Workshop** (play & creation): LEGO, the sketchbook scrapbook, watercolors, a corkboard of unfinished projects
 
 Click anything and I'll tell you what I think about it, adventure-game style, with choices. Each room hides one keepsake. Collect all six, then look through the telescope for the ending. Hints lights up everything clickable. Every room has its own ambient sound, made live in the browser. The scene fits any window, and on phones you can swipe to look around.
 
@@ -26,8 +26,8 @@ Open `index.html` in a browser, or serve the repository with a local static web 
 - `app.js` — camera, dialogue engine, keepsakes, hints, ending, room sounds and the journal
 - `objects.js` — close-ups: bookshelf, scrapbook, mirror and projector
 - `styles.css` — visual design, lighting and animation
-- `assets/home.png` — the living room illustration (the Cinema and Workshop zoom into it)
-- `assets/rooms/` — paintings for the Studio, Terrace, Movement Studio and Sanctuary
+- `assets/home.png` — the living room illustration (the Curiosity Cinema zooms into it)
+- `assets/rooms/` — paintings for the Studio, Terrace, Movement Studio, Sanctuary and Workshop
 - `assets/montage.png` — the original four illustrated frames the room paintings come from
 - `assets/fonts/` — self-hosted Jost and Caveat fonts; SIL Open Font License copies included
 - `assets/sunset-piano.mp3` — original piano arrangement, rendered with a General MIDI piano soundfont
