@@ -329,3 +329,37 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .object-panel:not(.experience) .panel-top{background:#fff3e7f7}
 @media(max-width:650px){.object-panel.experience{top:50%;bottom:auto;width:calc(100vw - 12px);max-height:calc(100dvh - 20px)}}
 @media(max-width:700px){.hud-tools{flex-wrap:nowrap;gap:4px}.hud-tools .chip{width:40px;min-height:40px}.room-name{max-width:46vw}.room-name b{font-size:18px}}
+
+/* ===== v7: painting cuts, door signs, hints, ending ===== */
+.camera{transition:transform .95s cubic-bezier(.6,.05,.25,1),opacity .38s ease}
+.scene.cut .camera{opacity:0}
+.world.alt-art #livingWorld,.world.alt-art #stars{display:none}
+.world.alt-art .backdrop{background-image:none;background-color:#3a2838}
+
+.door-signs{position:absolute;inset:0;z-index:4;pointer-events:none}
+.door-sign{position:absolute;pointer-events:auto;translate:-50% 0;display:flex;flex-direction:column;align-items:center;gap:1px;border:1px solid #fff3e255;background:#2d1f30c9;backdrop-filter:blur(8px);color:#fff6eb;border-radius:12px;padding:6px 12px;min-height:44px;font-size:14px;line-height:1.15;white-space:nowrap;box-shadow:0 4px 16px #1d102244;transition:background .2s,translate .2s;animation:sign-in .6s ease both}
+.door-sign small{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#ffd9c4}
+.door-sign:hover{background:#5d4257f0;translate:-50% -2px}
+@keyframes sign-in{from{opacity:0}to{opacity:1}}
+.world.talking .door-sign,.world.panel-open .door-sign{opacity:.35}
+
+.hint-labels{position:fixed;inset:0;z-index:7;pointer-events:none}
+.hint-label{position:absolute;translate:-50% -50%;background:#fff3e6;color:#5a2a46;font-weight:700;font-size:13px;padding:5px 11px;border-radius:100px;box-shadow:0 4px 14px #1d102266;white-space:nowrap;animation:sign-in .3s ease both}
+.chip.hint{background:#88576ee8}
+
+.about-h{font-size:20px;margin:26px 0 8px;padding-top:18px;border-top:1px solid #e2c6c4}
+
+.ending-layer{position:absolute;inset:0;z-index:25;display:grid;place-items:center;text-align:center;padding:20px;background:radial-gradient(ellipse at 50% 60%,transparent 30%,#2a17289a);animation:sign-in 2.5s ease both}
+.world.ending .hud-top,.world.ending .hud-bottom,.world.ending .exits,.world.ending #hotspots,.world.ending .door-signs{opacity:0;pointer-events:none}
+.end-lines{min-height:40vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.end-lines p{margin:0;font:400 clamp(24px,3.6vw,44px)/1.15 Jost,sans-serif;color:#fff8ef;text-shadow:0 3px 24px #3b1c3acc;max-width:22ch;animation:line-in 2.6s ease both}
+.end-lines p.end-last{font:700 clamp(40px,6.5vw,84px)/1 Caveat,cursive}
+.end-year{font:700 clamp(13px,1.4vw,16px)/1 Jost,sans-serif;letter-spacing:.4em;color:#ffe2cc;animation:sign-in 2s ease both}
+@keyframes line-in{0%{opacity:0;transform:translateY(10px)}18%,80%{opacity:1;transform:none}100%{opacity:1}}
+.end-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.end-actions .step-in{margin-top:0}
+.step-in.ghost{background:transparent}
+.floaters{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.floater{position:absolute;bottom:-40px;font:34px/1 "Segoe UI Symbol","Apple Symbols",sans-serif;color:#fff1d6;text-shadow:0 0 18px #ffd8a8;animation:float-up 9s ease-in var(--d) both}
+@keyframes float-up{0%{transform:translate(0,0);opacity:0}15%{opacity:1}100%{transform:translate(var(--x),-95vh);opacity:0}}
+@media(max-width:700px){.chip.hint .lbl{display:none}.door-sign{font-size:12px;padding:5px 9px}.door-sign small{display:none}}

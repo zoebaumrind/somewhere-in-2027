@@ -7,7 +7,7 @@
 <title>Somewhere in 2027</title>
 <link rel="preload" href="assets/fonts/jost-regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="assets/home.png" as="image">
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
 <main class="world sunset" id="world">
@@ -30,6 +30,8 @@
     </div>
     <div class="vignette" aria-hidden="true"></div>
   </div>
+  <div id="doorSigns" class="door-signs"></div>
+  <div id="hintLabels" class="hint-labels" aria-hidden="true"></div>
 
   <!-- Opening: the open window -->
   <section class="opening" id="opening" aria-labelledby="openTitle">
@@ -44,7 +46,7 @@
     <div class="room-name" id="roomName" aria-live="polite"><b>The living room</b><span>Look around</span></div>
     <div class="hud-tools">
       <button class="chip" id="time" type="button" aria-label="Change the light. Current: sunset"><span aria-hidden="true" class="sym">☀</span><span class="lbl" id="timeLabel">Sunset</span></button>
-      <button class="chip" id="sound" type="button" aria-pressed="false" aria-label="Play soft piano"><span aria-hidden="true" class="sym">♪</span><span class="lbl" id="soundLabel">Music</span></button>
+      <button class="chip" id="sound" type="button" aria-pressed="false" aria-label="Turn on music and room sounds"><span aria-hidden="true" class="sym">♪</span><span class="lbl" id="soundLabel">Sound</span></button>
       <button class="chip icon" id="motion" type="button" aria-pressed="false" aria-label="Pause ambient animation">Ⅱ</button>
       <button class="chip icon" id="help" type="button" aria-label="How to play">?</button>
     </div>
@@ -55,6 +57,7 @@
   <footer class="hud-bottom">
     <button class="chip satchel" id="satchel" type="button"><span aria-hidden="true" class="sym">✦</span><span class="lbl">Keepsakes <b id="keepCount">0/6</b></span></button>
     <div class="hud-right">
+      <button class="chip hint" id="hint" type="button" aria-label="Show everything I can click"><span aria-hidden="true" class="sym">✧</span><span class="lbl">Hints</span></button>
       <button class="chip" id="map" type="button"><span aria-hidden="true" class="sym">⌂</span><span class="lbl">Rooms</span></button>
       <button class="chip" id="journal" type="button"><span aria-hidden="true" class="sym">✎</span><span class="lbl">Journal</span></button>
     </div>
@@ -74,11 +77,19 @@
     <div class="panel-inner" id="panelContent"></div>
   </section>
 
+  <!-- Ending -->
+  <section class="ending-layer" id="ending" hidden aria-live="polite">
+    <div class="floaters" id="floaters" aria-hidden="true"></div>
+    <div class="end-lines" id="endLines"></div>
+    <div class="end-actions" id="endActions"></div>
+  </section>
+
   <div class="hover-tag" id="hoverTag" aria-hidden="true"></div>
   <div class="toast" id="toast" role="status"></div>
   <audio id="piano" src="assets/sunset-piano.mp3" preload="none" loop></audio>
 </main>
-<script src="app.js?v=6"></script>
-<script src="objects.js?v=6"></script>
+<script src="story.js?v=7"></script>
+<script src="app.js?v=7"></script>
+<script src="objects.js?v=7"></script>
 </body>
 </html>
