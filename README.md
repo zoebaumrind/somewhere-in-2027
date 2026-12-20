@@ -2,6 +2,8 @@
 
 An interactive, illustrated pink-solarpunk world exploring my vision for 2027.
 
+Made for the Handshake project **Create Your 2027 Vision Board**.
+
 ## Explore
 A first-person point-and-click environment about purpose, connection, curiosity, movement, creativity, and rest. Explore the apartment, switch between morning, sunset, and night, interact with objects, discover hidden details, and keep a private memory journal. An optional original soft piano loop is available.
 
@@ -25,3 +27,7 @@ This version expands the opening room with camera transitions, interactive objec
 
 ### Explore the objects
 Pull a book from the shelf and turn pages, arrange your own photos/notes/drawings on the scrapbook, write affirmations on the bedroom mirror, or play a short illustrated film via the film album or the record player. Drag to look around the room.
+
+## Credits
+- Created by Zoe Baumrind in response to Handshake's **Create Your 2027 Vision Board** project, which asked participants to imagine their hopes for 2027 and turn them into a vision board in a format of their choice. I chose to build it as an explorable interactive world.
+- Fonts: Jost and Caveat, used under the SIL Open Font License (license copies in `assets/fonts/`).
