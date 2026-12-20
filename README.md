@@ -11,12 +11,17 @@ Open `index.html` in a browser, or serve the repository with a local static web 
 ## Project structure
 - `index.html` — scene and interface
 - `styles.css` — visual design, lighting and animation
-- `app.js` — interactive objects, audio, and memory journal
+- `app.js` — room navigation, audio, and memory journal
+- `objects.js` — interactive books, editable scrapbook, personal mirror, and projector
 - `assets/home.png` — original generated illustration
+- `assets/montage.png` — four original illustrated film frames
 - `assets/fonts/` — self-hosted Jost and Caveat fonts; SIL Open Font License copies included
 - `assets/sunset-piano.mp3` — original piano arrangement, rendered with a General MIDI piano soundfont
 
-Journal entries stay in the browser's local storage and can be exported. No personal journal data is committed to GitHub.
+Journal entries, scrapbook photos/drawings, and mirror affirmations stay in your browser’s local storage. No personal journal or image data is committed to GitHub.
 
 ## In progress
 This version expands the opening room with camera transitions, interactive object activities, an exploration guide, and a piano soundtrack. The illustrated scene also includes softly swaying foliage, flowing water highlights, warm lamp glows, drifting petals, and nighttime fireflies and city lights, with a pause control and reduced-motion support. Future releases can add individual explorable rooms, new illustrations, transitions, and more hidden discoveries.
+
+### Explore the objects
+Pull a book from the shelf and turn pages, arrange your own photos/notes/drawings on the scrapbook, write affirmations on the bedroom mirror, or play a short illustrated film via the film album or the record player. Drag to look around the room.
