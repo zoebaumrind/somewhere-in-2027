@@ -63,7 +63,7 @@ const OBJECTS=[
  {id:'mug',room:'studio',name:'The coffee',x:50,y:70,w:7,h:9,talk:['Second cup. It is that kind of good day.'],choices:[BYE]},
 
  // The Terrace — connection & adventure
- {id:'dinner',room:'terrace',name:'The dinner table',x:52,y:77,w:50,h:30,talk:['Honestly? I eat the same few things almost every day.','Yogurt, black cold brew, ground beef, gold potatoes, my own ground turkey tacos, and my special eggs with chia seeds on sourdough.'],choices:[{label:'What about abroad?',fn:()=>say('The dinner table',['Abroad, we ate out constantly. In Barcelona you could get 1 euro tacos, and everything was still fresh and delicious.','I am not normally a food person, but it is hard not to get pulled into every cultural specialty. I felt so lucky to be trying so many new things.'],[BYE])},BYE]},
+ {id:'dinner',room:'terrace',name:'The dinner table',x:52,y:77,w:50,h:30,talk:['Honestly? I eat the same few things almost every day.','Yogurt, black cold brew, ground beef, gold potatoes, my own ground turkey tacos, and my special eggs with chia seeds on sourdough.'],choices:[{label:'What about abroad?',fn:()=>say('The dinner table',['Abroad, we ate out constantly. In Barcelona you could get 1 euro tacos, and everything was still fresh and delicious.','I am not normally a food person, but it is hard not to get pulled into every cultural specialty. I felt so lucky to be trying so many new things.'],[{label:'See what I ate',fn:()=>experience('What I ate abroad',()=>galleryExperience('What I ate abroad',ABROAD_FOOD))},BYE])},BYE]},
  {id:'friends',room:'terrace',name:'The friends at the railing',x:30,y:49,w:18,h:15,talk:['Some of my favorite nights have been concerts.','Six shows so far. Two on the dream list.'],choices:[{label:'See my ticket stubs',fn:()=>{collect('ticket');experience('Ticket stubs',concertsExperience)}},{label:'The people I met abroad',fn:()=>say('The friends',['Abroad, I kept meeting friendly people from all over the world and trading stories about where we grew up.','Even people from the Midwest felt like they lived in a different US than me. The tri-state area can be a bubble.'],[BYE])},BYE]},
  {id:'lights',room:'terrace',name:'The string lights',x:58,y:9,w:60,h:14,talk:['Spontaneous plans look better under string lights.'],choices:[BYE]},
  {id:'farcity',room:'terrace',name:'The far city',x:82,y:40,w:30,h:26,talk:['I spent six months living in Barcelona, and traveled everywhere I could.','I felt true awe more times than I can count. I came home with a lot of postcards, and a longer list of places to see next.'],choices:[{label:'Look through the postcards',fn:()=>experience('Postcards',postcardsExperience)},BYE]},
@@ -219,27 +219,40 @@ const NOW_SHOWING={
 };
 
 /* ---------- The Terrace: postcards and ticket stubs ----------
-   Postcards: [place, the line on the back, 'fav' to star it].
-   Optional extras, in order: a photo from assets/postcards/, where to center it, and a small line above the title (defaults to Greetings from). */
+   Each postcard: place, back (the note), and optional extras:
+   fav:true (stars it), photo (the front), pos (where to center it), kicker (small line above the title),
+   photos: [[file, caption], ...] adds a "See photos" button that opens a little gallery. */
+const PC='assets/postcards/';
 const POSTCARDS={
   been:[
-    ['Barcelona','Home for six months. My walk to class passed the Sagrada Família every day.','','assets/postcards/barcelona-sagrada.jpg','center 30%'],
-    ['Switzerland','Paragliding! I conquered my fear of heights, and it looked like a Mac wallpaper.','fav','assets/postcards/switzerland-paragliding.jpg','center 40%'],
-    ['Morocco','Four days on a bus, new food, and a desert that did not look real. I got out of my shell the most here.','fav','assets/postcards/morocco-desert.jpg','center 62%'],
-    ['Prague','My solo weekend. Very, very frightening. Very, very fun.'],
-    ['Art everywhere','Beautiful art wherever we went, and museums every weekend so I could nerd out.','','assets/postcards/barcelona-art.jpg','center 45%','Barcelona'],
-    ['Museo Alien','A museum all about the Alien films, run by one guy. My dad and I have seen them all. The detail was insane.','','','','A favorite museum'],
-    ['Sagrada, in LEGO','Even the LEGO store in Barcelona had one. Obviously I stopped.','','assets/postcards/lego-sagrada.jpg','center 35%','A LEGO store find'],
-    ['And the rest','London, Ireland, Valencia, Malta, Amsterdam, Madrid, Milan and Portugal.','','','','More trips']
+    {place:'Barcelona',back:'Home for six months. My walk to class passed the Sagrada Família every day.',photo:PC+'barcelona-sagrada.jpg',pos:'center 30%',
+     photos:[[PC+'barcelona-sagrada.jpg','The Sagrada Família, on my walk to class'],[PC+'barcelona-art.jpg','Barcelona is life'],[PC+'lego-sagrada.jpg','The LEGO store had one too']]},
+    {place:'Switzerland',back:'Paragliding! I conquered my fear of heights, and it looked like a Mac wallpaper.',fav:true,photo:PC+'switzerland-paragliding.jpg',pos:'center 40%'},
+    {place:'Morocco',back:'Four days on a bus, new food, and a desert that did not look real. I got out of my shell the most here.',fav:true,photo:PC+'morocco-desert.jpg',pos:'center 62%'},
+    {place:'Prague',back:'My solo weekend. Very, very frightening. Very, very fun.'},
+    {place:'Portugal',back:'Porto, Lisbon, colorful buildings and pastéis de nata.',photo:PC+'porto-bridge.jpg',pos:'center 60%',
+     photos:[[PC+'porto-bridge.jpg','Porto'],[PC+'lisbon-pink-street.jpg','Pink Street in Lisbon'],[PC+'colorful-buildings.jpg','Colorful buildings'],[PC+'pasteis-de-nata.jpg','Pastéis de nata']]},
+    {place:'London',back:'Big Ben at dusk, and a market full of chocolate-covered strawberries.',photo:PC+'london-big-ben.jpg',pos:'center 45%',
+     photos:[[PC+'london-big-ben.jpg','Big Ben at dusk'],[PC+'market-strawberries.jpg','Chocolate-covered strawberries'],[PC+'takeaway-lunch.jpg','Lunch on the go']]},
+    {place:'Milan',back:'Glass ceilings and a foggy day on the water.',photo:PC+'milan-galleria.jpg',pos:'center 40%',
+     photos:[[PC+'milan-galleria.jpg','The Galleria Vittorio Emanuele II'],[PC+'lake-fog.jpg','A foggy day on the water']]},
+    {place:'Valencia',back:'The City of Arts and Sciences looks like the future.',photo:PC+'valencia-arts-sciences.jpg',pos:'center 50%'},
+    {place:'Art everywhere',kicker:'Every weekend',back:'Beautiful art wherever we went, and museums every weekend so I could nerd out.',photo:PC+'art-gallery-wall.jpg',pos:'center 40%',
+     photos:[[PC+'art-gallery-wall.jpg','A gallery wall'],[PC+'barcelona-art.jpg','Barcelona is life'],[PC+'hope-mural.jpg','Hope'],[PC+'shutter-art.jpg','Even the shutters'],[PC+'kaws.jpg','KAWS'],[PC+'record-wall.jpg','A wall of records']]},
+    {place:'Museo Alien',kicker:'A favorite museum',back:'A museum all about the Alien films, run by one guy. My dad and I have seen them all. The detail was insane.'},
+    {place:'And the rest',kicker:'More trips',back:'Ireland, Malta, Amsterdam and Madrid. And a lot of walking.',
+     photos:[[PC+'street-sunny.jpg','Walking everywhere'],[PC+'street-lights.jpg','Streets strung with lights']]}
   ],
   next:[
-    ['Japan','Somewhere that feels like the future.'],
-    ['South Korea','Same reason. I want to see the technology up close.'],
-    ['Canada','So close, and I still have not been.'],
-    ['Oregon','More of the nature here at home.'],
-    ['The Carolinas','And honestly, everywhere else in the US too.']
+    {place:'Japan',back:'Somewhere that feels like the future.'},
+    {place:'South Korea',back:'Same reason. I want to see the technology up close.'},
+    {place:'Canada',back:'So close, and I still have not been.'},
+    {place:'Oregon',back:'More of the nature here at home.'},
+    {place:'The Carolinas',back:'And honestly, everywhere else in the US too.'}
   ]
 };
+/* Photos from the dinner table: [file, caption] */
+const ABROAD_FOOD=[[PC+'french-toast.jpg','French toast'],[PC+'pasteis-de-nata.jpg','Pastéis de nata in Portugal'],[PC+'eggs-on-toast.jpg','Eggs on toast'],[PC+'market-strawberries.jpg','Chocolate-covered strawberries in London'],[PC+'takeaway-lunch.jpg','Lunch on the go'],[PC+'la-selva.jpg','La Selva']];
 /* Concerts: [artist, date, venue, note]. Dream shows have no date yet. */
 const CONCERTS={
   seen:[

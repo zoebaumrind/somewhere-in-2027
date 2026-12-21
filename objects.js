@@ -89,23 +89,41 @@ function nowShowingExperience(){
  render()
 }
 
-function postcardsExperience(){
- experienceHead('Postcards');let tab='been';
+function postcardsExperience(startTab){
+ experienceHead('Postcards');let tab=startTab||'been';
  const bar=el('div','','marquee-tabs'),rack=el('div','','postcard-rack'),foot=el('p','','small');bar.setAttribute('role','tablist');bar.setAttribute('aria-label','Postcards');
  content.append(el('p','Flip a postcard to read the back.','small'),bar,rack,foot);
  const tabs=[['been','Where I\u2019ve been'],['next','Where I\u2019m going']];
  function render(){
   bar.replaceChildren();tabs.forEach(([k,l])=>{const b=button(l,()=>{tab=k;render()},'marquee-tab'+(k===tab?' on':''));b.setAttribute('role','tab');b.setAttribute('aria-selected',String(k===tab));bar.append(b)});
   rack.replaceChildren();
-  POSTCARDS[tab].forEach(([place,back,fav,photo,pos,kicker],i)=>{
-   const card=el('button','','postcard'+(tab==='next'?' wish':'')+(fav==='fav'?' fav':''));card.type='button';card.setAttribute('aria-pressed','false');card.style.setProperty('--tilt',((i%3)-1)*1.4+'deg');
-   const front=el('span','','pc-front');if(photo){const img=el('img');img.src=photo;img.alt='';img.loading='lazy';if(pos)img.style.objectPosition=pos;front.append(img,el('span','','pc-shade'))}
-   front.append(el('span',kicker||(tab==='next'?'Someday':'Greetings from'),'pc-kicker'),el('b',place,'pc-place'));if(fav==='fav')front.append(el('span','\u2605 Favorite','pc-fav'));
-   const backSide=el('span','','pc-back'+(back.length>80?' long':''));backSide.append(el('span',back,'pc-note'),el('span','','pc-stamp'));
-   card.append(front,backSide);card.setAttribute('aria-label',place+(fav==='fav'?', a favorite':'')+'. '+back);
-   card.onclick=()=>{const on=card.classList.toggle('flipped');card.setAttribute('aria-pressed',String(on))};rack.append(card)});
+  POSTCARDS[tab].forEach((c,i)=>{
+   const slot=el('div','','postcard-slot');
+   const card=el('button','','postcard'+(tab==='next'?' wish':'')+(c.fav?' fav':''));card.type='button';card.setAttribute('aria-pressed','false');card.style.setProperty('--tilt',((i%3)-1)*1.4+'deg');
+   const front=el('span','','pc-front');if(c.photo){const img=el('img');img.src=c.photo;img.alt='';img.loading='lazy';if(c.pos)img.style.objectPosition=c.pos;front.append(img,el('span','','pc-shade'))}
+   front.append(el('span',c.kicker||(tab==='next'?'Someday':'Greetings from'),'pc-kicker'),el('b',c.place,'pc-place'));if(c.fav)front.append(el('span','\u2605 Favorite','pc-fav'));
+   const backSide=el('span','','pc-back'+(c.back.length>80?' long':''));backSide.append(el('span',c.back,'pc-note'),el('span','','pc-stamp'));
+   card.append(front,backSide);card.setAttribute('aria-label',c.place+(c.fav?', a favorite':'')+'. '+c.back);
+   card.onclick=()=>{const on=card.classList.toggle('flipped');card.setAttribute('aria-pressed',String(on))};slot.append(card);
+   if(c.photos?.length){const more=button('See photos \u00b7 '+c.photos.length,()=>galleryExperience(c.place,c.photos,()=>postcardsExperience(tab)),'pc-more');slot.append(more)}
+   rack.append(slot)});
   foot.textContent=tab==='been'?'Studied abroad in Barcelona for six months, and traveled from there. Photos are mine.':'Somewhere technologically advanced, and more of the nature at home.'}
  render()
+}
+
+function galleryExperience(name,photos,back){
+ experienceHead(name);let i=0;
+ if(back){const b=button('\u2039 All postcards',back,'outline');b.classList.add('gallery-back');content.prepend(b)}
+ const frame=el('figure','','gallery'),img=el('img'),cap=el('figcaption'),nav=el('div','','gallery-nav'),count=el('span','','gallery-count');
+ img.decoding='async';frame.append(img,cap);
+ const prev=button('\u2039',()=>show(i-1),'outline'),next=button('\u203a',()=>show(i+1),'outline');prev.setAttribute('aria-label','Previous photo');next.setAttribute('aria-label','Next photo');
+ nav.append(prev,count,next);
+ const thumbs=el('div','','gallery-thumbs');
+ photos.forEach(([src,c],n)=>{const t=el('button','','gallery-thumb');t.type='button';t.setAttribute('aria-label','Photo '+(n+1)+': '+c);const ti=el('img');ti.src=src;ti.alt='';ti.loading='lazy';t.append(ti);t.onclick=()=>show(n);thumbs.append(t)});
+ function show(n){i=(n+photos.length)%photos.length;const [src,c]=photos[i];img.src=src;img.alt=c;cap.textContent=c;count.textContent=(i+1)+' / '+photos.length;thumbs.querySelectorAll('.gallery-thumb').forEach((t,k)=>t.classList.toggle('on',k===i));const ok=photos.length>1;prev.hidden=next.hidden=!ok}
+ frame.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)});frame.tabIndex=0;
+ let sx=null;frame.addEventListener('pointerdown',e=>{sx=e.clientX});frame.addEventListener('pointerup',e=>{if(sx!==null&&Math.abs(e.clientX-sx)>40)show(i+(e.clientX<sx?1:-1));sx=null});
+ content.append(frame,nav);if(photos.length>1)content.append(thumbs);show(0)
 }
 
 function concertsExperience(){
