@@ -226,22 +226,21 @@ const PC='assets/postcards/';
 const POSTCARDS={
   been:[
     {place:'Barcelona',back:'Home for six months. My walk to class passed the Sagrada Família every day.',photo:PC+'barcelona-sagrada.jpg',pos:'center 30%',
-     photos:[[PC+'barcelona-sagrada.jpg','The Sagrada Família, on my walk to class'],[PC+'barcelona-art.jpg','Barcelona is life'],[PC+'lego-sagrada.jpg','The LEGO store had one too']]},
+     photos:[[PC+'barcelona-sagrada.jpg','The Sagrada Família, on my walk to class'],[PC+'barcelona-art.jpg','Barcelona is life'],[PC+'lego-sagrada.jpg','The LEGO store had one too'],[PC+'street-sunny.jpg','Walking everywhere'],[PC+'street-lights.jpg','Streets strung with lights'],[PC+'la-selva.jpg','La Selva']]},
     {place:'Switzerland',back:'Paragliding! I conquered my fear of heights, and it looked like a Mac wallpaper.',fav:true,photo:PC+'switzerland-paragliding.jpg',pos:'center 40%'},
     {place:'Morocco',back:'Four days on a bus, new food, and a desert that did not look real. I got out of my shell the most here.',fav:true,photo:PC+'morocco-desert.jpg',pos:'center 62%'},
     {place:'Prague',back:'My solo weekend. Very, very frightening. Very, very fun.'},
     {place:'Portugal',back:'Porto, Lisbon, colorful buildings and pastéis de nata.',photo:PC+'porto-bridge.jpg',pos:'center 60%',
      photos:[[PC+'porto-bridge.jpg','Porto'],[PC+'lisbon-pink-street.jpg','Pink Street in Lisbon'],[PC+'colorful-buildings.jpg','Colorful buildings'],[PC+'pasteis-de-nata.jpg','Pastéis de nata']]},
     {place:'London',back:'Big Ben at dusk, and a market full of chocolate-covered strawberries.',photo:PC+'london-big-ben.jpg',pos:'center 45%',
-     photos:[[PC+'london-big-ben.jpg','Big Ben at dusk'],[PC+'market-strawberries.jpg','Chocolate-covered strawberries'],[PC+'takeaway-lunch.jpg','Lunch on the go']]},
-    {place:'Milan',back:'Glass ceilings and a foggy day on the water.',photo:PC+'milan-galleria.jpg',pos:'center 40%',
-     photos:[[PC+'milan-galleria.jpg','The Galleria Vittorio Emanuele II'],[PC+'lake-fog.jpg','A foggy day on the water']]},
+     photos:[[PC+'london-big-ben.jpg','Big Ben at dusk'],[PC+'market-strawberries.jpg','Chocolate-covered strawberries'],[PC+'takeaway-lunch.jpg','Lunch on the go in London']]},
+    {place:'Milan',back:'Glass ceilings in Milan and a foggy day on Lake Como.',photo:PC+'milan-galleria.jpg',pos:'center 40%',
+     photos:[[PC+'milan-galleria.jpg','The Galleria Vittorio Emanuele II'],[PC+'lake-fog.jpg','A foggy day on Lake Como']]},
     {place:'Valencia',back:'The City of Arts and Sciences looks like the future.',photo:PC+'valencia-arts-sciences.jpg',pos:'center 50%'},
     {place:'Art everywhere',kicker:'Every weekend',back:'Beautiful art wherever we went, and museums every weekend so I could nerd out.',photo:PC+'art-gallery-wall.jpg',pos:'center 40%',
-     photos:[[PC+'art-gallery-wall.jpg','A gallery wall'],[PC+'barcelona-art.jpg','Barcelona is life'],[PC+'hope-mural.jpg','Hope'],[PC+'shutter-art.jpg','Even the shutters'],[PC+'kaws.jpg','KAWS'],[PC+'record-wall.jpg','A wall of records']]},
+     photos:[[PC+'art-gallery-wall.jpg','A gallery wall'],[PC+'barcelona-art.jpg','Barcelona is life'],[PC+'hope-mural.jpg','Hope'],[PC+'shutter-art.jpg','Even the shutters'],[PC+'kaws.jpg','KAWS, in Barcelona'],[PC+'record-wall.jpg','A wall of records']]},
     {place:'Museo Alien',kicker:'A favorite museum',back:'A museum all about the Alien films, run by one guy. My dad and I have seen them all. The detail was insane.'},
-    {place:'And the rest',kicker:'More trips',back:'Ireland, Malta, Amsterdam and Madrid. And a lot of walking.',
-     photos:[[PC+'street-sunny.jpg','Walking everywhere'],[PC+'street-lights.jpg','Streets strung with lights']]}
+    {place:'And the rest',kicker:'More trips',back:'Ireland, Malta, Amsterdam and Madrid.'}
   ],
   next:[
     {place:'Japan',back:'Somewhere that feels like the future.'},
@@ -252,7 +251,7 @@ const POSTCARDS={
   ]
 };
 /* Photos from the dinner table: [file, caption] */
-const ABROAD_FOOD=[[PC+'french-toast.jpg','French toast'],[PC+'pasteis-de-nata.jpg','Pastéis de nata in Portugal'],[PC+'eggs-on-toast.jpg','Eggs on toast'],[PC+'market-strawberries.jpg','Chocolate-covered strawberries in London'],[PC+'takeaway-lunch.jpg','Lunch on the go'],[PC+'la-selva.jpg','La Selva']];
+const ABROAD_FOOD=[[PC+'french-toast.jpg','French toast'],[PC+'pasteis-de-nata.jpg','Pastéis de nata in Portugal'],[PC+'eggs-on-toast.jpg','Eggs on toast'],[PC+'market-strawberries.jpg','Chocolate-covered strawberries in London'],[PC+'takeaway-lunch.jpg','Lunch on the go in London'],[PC+'la-selva.jpg','La Selva, in Barcelona']];
 /* Concerts: [artist, date, venue, note]. Dream shows have no date yet. */
 const CONCERTS={
   seen:[
